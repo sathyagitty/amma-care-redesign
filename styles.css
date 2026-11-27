@@ -110,20 +110,35 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
   display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 12px 28px rgba(0,0,0,.22);opacity:0;transform:translateY(10px);pointer-events:none;transition:all .2s ease}
 .toast.show{opacity:1;transform:translateY(0);pointer-events:auto}
 
-/* Low-vision parent mode tokens & helpers (WCAG AAA high-contrast friendly) */
-.lv-phone{background:#FFFDF9}
-.lv-card{background:#FFFFFF;border:2px solid #141518;border-radius:26px;padding:18px;box-shadow:0 4px 12px rgba(20,21,24,.08)}
-.lv-now{background:#FFE2C2;border:2.5px solid #141518;border-radius:28px;padding:18px;color:#111215}
-.lv-btn-primary{min-height:68px;border-radius:20px;background:#111215;color:#FFFFFF;font-size:22px;font-weight:700;border:2px solid #111215;display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
-.lv-btn-secondary{min-height:56px;border-radius:18px;background:#FFFFFF;color:#111215;font-size:18px;font-weight:700;border:2px solid #141518;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
-.lv-btn-audio{min-height:52px;padding:0 16px;border-radius:16px;background:#FFFFFF;color:#111215;font-size:17px;font-weight:700;border:2px solid #141518;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.lv-pill-tray{width:76px;height:76px;border-radius:20px;background:#141518;display:grid;place-items:center;flex:none;position:relative}
-.lv-pill-shape{width:42px;height:42px;border-radius:50%;background:#FFFFFF;border:2px solid #D6D2CA;display:grid;place-items:center}
-.lv-pill-shape::after{content:"";width:26px;height:3px;background:#9A948A;border-radius:2px}
+/* Parent (Amma) mode — large type, high text contrast, soft surfaces.
+   Contrast comes from text (≥7:1) and size, not outlines. Borders only on secondary controls (1.4.11 boundary ≥3:1). */
+.lv-phone{background:radial-gradient(120% 40% at 100% 0%,#FFE9D4 0%,rgba(255,233,212,0) 70%),#FBF8F4;color:#111215}
+.lv-h1{font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.12}
+.lv-label{font-size:15px;font-weight:700;color:#4B505A;letter-spacing:.01em}
+.lv-title{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.lv-body{font-size:18px;font-weight:600;color:#2D3139;line-height:1.3}
+.lv-card{background:#FFFFFF;border:1px solid transparent;border-radius:28px;padding:20px;box-shadow:0 1px 2px rgba(20,21,24,.05),0 10px 28px rgba(60,40,20,.07)}
+.lv-now{background:linear-gradient(160deg,#FFF1E2 0%,#FFDDB8 100%);border:1px solid transparent;border-radius:32px;padding:20px;color:#111215;box-shadow:0 1px 2px rgba(120,60,10,.06),0 14px 32px rgba(232,118,30,.16)}
+.lv-btn-primary{min-height:68px;border-radius:999px;background:#111215;color:#FFFFFF;font-size:22px;font-weight:700;border:0;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-decoration:none}
+.lv-btn-secondary{min-height:60px;border-radius:999px;background:#FFFFFF;color:#111215;font-size:19px;font-weight:700;border:2px solid #8F887D;display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.lv-btn-audio{width:56px;height:56px;border-radius:50%;background:#FFFFFF;color:#111215;border:2px solid #8F887D;display:grid;place-items:center;flex:none;padding:0}
+.lv-btn-audio svg{width:24px;height:24px}
+.lv-btn-audio.wide{width:auto;height:52px;border-radius:999px;padding:0 20px;display:inline-flex;gap:8px;font-size:18px;font-weight:700}
+.lv-btn-primary:active,.lv-btn-secondary:active,.lv-btn-audio:active{transform:scale(.98)}
+/* blister-strip photo stand-in: Amma recognises the strip, not the name */
+.lv-pill-tray{width:84px;height:84px;border-radius:22px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(140deg,#F4F6F9 0%,#D9DFE8 55%,#EEF1F5 100%);box-shadow:inset 0 0 0 1px rgba(20,21,24,.1)}
+.lv-pill-shape{width:56%;height:56%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF,#ECE9E4);
+  box-shadow:0 2px 4px rgba(20,21,24,.18),inset 0 -2px 0 rgba(20,21,24,.06);display:grid;place-items:center}
+.lv-pill-shape::after{content:"";width:58%;height:2px;background:#B9B3A9;border-radius:2px}
+.lv-done{display:flex;align-items:center;gap:14px;min-height:56px}
+.lv-done+.lv-done{border-top:1px solid #EEEAE4}
+.lv-check{width:36px;height:36px;border-radius:50%;background:#E4F5EB;color:#12683E;display:grid;place-items:center;flex:none}
+.lv-check svg{width:18px;height:18px;stroke-width:3}
 
-/* Extra High Contrast toggle state */
+/* High-contrast variant (set by caregiver in Settings → Amma's display) */
 .lv-phone.hc{background:#FFFFFF}
-.lv-phone.hc .lv-now{background:#FFE866;border-color:#000000;color:#000000}
-.lv-phone.hc .lv-card{background:#FFFFFF;border-color:#000000;color:#000000}
-.lv-phone.hc .lv-btn-primary{background:#000000;color:#FFE866;border-color:#000000}
-.lv-phone.hc .lv-btn-secondary,.lv-phone.hc .lv-btn-audio{background:#FFFFFF;color:#000000;border-color:#000000}
+.lv-phone.hc .lv-now{background:#FFE866;box-shadow:none;border:2px solid #000}
+.lv-phone.hc .lv-card{border:2px solid #000;box-shadow:none}
+.lv-phone.hc .lv-btn-primary{background:#000;color:#FFE866}
+.lv-phone.hc .lv-btn-secondary,.lv-phone.hc .lv-btn-audio{border-color:#000}

@@ -1,126 +1,96 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Parent · Home (Low Vision)</title>
+<title>Parent · Home</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="../styles.css"/>
 </head>
 <body class="screen">
+<!-- Add class "hc" to .phone for the high-contrast variant (caregiver setting) -->
 <div class="phone lv-phone" id="lvPhone">
-  <div class="status" style="color:#111215"><span>12:58</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
-  <div class="scroll" style="padding:4px 18px 20px">
-    <div class="between" style="gap:8px">
-      <span class="chip ok" style="min-height:34px;font-size:14px;font-weight:700;border:1.5px solid #12683E">● Priya connected</span>
-      <button type="button" id="hcToggle" onclick="toggleHC()" aria-pressed="false"
-        style="min-height:34px;padding:0 12px;border-radius:999px;border:2px solid #141518;background:#fff;color:#111215;font-size:13px;font-weight:700">
-        Aa Contrast
-      </button>
-    </div>
+  <div class="status"><span>12:58</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
 
-    <div style="font-size:30px;font-weight:800;letter-spacing:-.02em;margin:12px 0 14px;line-height:1.12;color:#111215">Good afternoon,<br>Amma</div>
+  <main class="scroll" style="padding:8px 20px 16px">
+    <h1 class="lv-h1">Hello, Amma</h1>
+    <p class="lv-label" style="margin-top:6px;display:flex;align-items:center;gap:8px">
+      <span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#2BA36A"></span>Priya can see your medicines
+    </p>
 
-    <!-- NOW -->
-    <div class="lv-now" id="nowCard">
-      <div class="between" style="gap:8px">
-        <span class="chip" id="nowBadge" style="background:#141518;color:#fff;min-height:34px;font-size:15px;font-weight:700;padding:0 12px">NOW · 1:00 PM</span>
-        <button type="button" class="lv-btn-audio" onclick="speak('Amma, it is 1 PM. After lunch, take 1 white BP tablet.')" aria-label="Read current medicine aloud">
-          <svg viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Hear
+    <!-- NOW: the one thing to do -->
+    <section class="lv-now" id="nowCard" aria-labelledby="nowTitle" style="margin-top:20px">
+      <div class="between">
+        <span class="lv-label" id="nowBadge" style="color:#7A3A0A">Now · 1:00 PM</span>
+        <button type="button" class="lv-btn-audio" style="background:rgba(255,255,255,.75);border-color:transparent"
+          onclick="speak('Amma, it is 1 PM. After lunch, take 1 white BP tablet.')" aria-label="Hear this medicine">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
         </button>
       </div>
-      <div class="hstack" style="gap:14px;margin-top:14px">
-        <div class="lv-pill-tray" aria-hidden="true"><div class="lv-pill-shape"></div></div>
+      <div class="hstack" style="gap:16px;margin-top:4px">
+        <div class="lv-pill-tray" id="nowTray" aria-hidden="true"><div class="lv-pill-shape"></div></div>
         <div>
-          <div style="font-size:24px;font-weight:800;line-height:1.15;color:#111215" id="nowTitle">After lunch</div>
-          <div style="font-size:18px;font-weight:600;margin-top:4px;color:#111215" id="nowSub">BP tablet · 1 white pill</div>
+          <h2 class="lv-title" id="nowTitle">After lunch</h2>
+          <p class="lv-body" id="nowSub" style="margin-top:4px">1 white BP tablet</p>
         </div>
       </div>
-      <div id="nowActions" style="margin-top:16px">
+      <div id="nowActions" style="margin-top:20px">
         <button type="button" class="lv-btn-primary" onclick="markTaken()">
-          <svg viewBox="0 0 24 24" style="width:26px;height:26px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg>I took it
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg>I took it
         </button>
       </div>
-    </div>
+    </section>
 
-    <!-- NEXT -->
-    <div class="lv-card hstack" style="margin-top:12px;gap:12px">
+    <!-- LATER -->
+    <section class="lv-card" aria-labelledby="nextTitle" style="margin-top:12px;padding:16px 16px 16px 20px;display:flex;align-items:center;gap:12px">
       <div style="flex:1">
-        <div style="font-size:15px;font-weight:700;color:#2D3139">NEXT · 8:30 PM</div>
-        <div style="font-size:21px;font-weight:800;margin-top:2px;color:#111215">After dinner</div>
-        <div style="font-size:17px;font-weight:600;color:#2D3139;margin-top:2px">Sugar tablet · 1 pill</div>
+        <p class="lv-label">Next · 8:30 PM</p>
+        <h2 id="nextTitle" style="font-size:22px;font-weight:800;margin-top:2px">After dinner</h2>
+        <p class="lv-body" style="font-size:17px">1 sugar tablet</p>
       </div>
-      <button type="button" class="lv-btn-audio" style="width:58px;height:58px;padding:0;flex:none" onclick="speak('Next medicine at 8:30 PM, after dinner. Sugar tablet, 1 pill.')" aria-label="Hear next medicine">
-        <svg viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      <button type="button" class="lv-btn-audio" onclick="speak('Next medicine at 8:30 PM, after dinner. 1 sugar tablet.')" aria-label="Hear next medicine">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
       </button>
-    </div>
-
-    <!-- Shared report & visit update -->
-    <div class="lv-card hstack" style="margin-top:12px;gap:12px">
-      <div style="flex:1">
-        <div style="font-size:15px;font-weight:700;color:#12683E">✓ GOOD NEWS · VISIT</div>
-        <div style="font-size:18px;font-weight:700;margin-top:2px;color:#111215">Sugar improved · Dr. Rao Thu 10:30 AM</div>
-      </div>
-      <button type="button" class="lv-btn-audio" style="width:58px;height:58px;padding:0;flex:none" onclick="speak('Good news Amma. Your blood sugar improved from August. Your next visit with Doctor Rao is Thursday at 10:30 AM.')" aria-label="Hear report and doctor visit update">
-        <svg viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg>
-      </button>
-    </div>
+    </section>
 
     <!-- DONE -->
-    <div style="margin-top:14px;padding:0 4px">
-      <div class="hstack" style="padding:8px 0;gap:12px">
-        <div class="tick ok" style="width:36px;height:36px;border:2px solid #12683E"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12l5 5 9-10"/></svg></div>
-        <span style="flex:1;font-size:19px;font-weight:700;color:#111215">Before tea</span>
-        <span style="font-size:18px;font-weight:800;color:#12683E">Taken</span>
-      </div>
-      <div class="hstack" style="padding:8px 0;gap:12px">
-        <div class="tick ok" style="width:36px;height:36px;border:2px solid #12683E"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M5 12l5 5 9-10"/></svg></div>
-        <span style="flex:1;font-size:19px;font-weight:700;color:#111215">After breakfast</span>
-        <span style="font-size:18px;font-weight:800;color:#12683E">Taken</span>
-      </div>
-    </div>
-  </div>
+    <section aria-labelledby="doneTitle" style="margin-top:24px;padding:0 4px">
+      <h2 class="lv-label" id="doneTitle" style="margin-bottom:4px">Done today</h2>
+      <div class="lv-done"><span class="lv-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex:1;font-size:19px;font-weight:700">Before tea</span><span class="lv-body" style="font-size:16px;color:#12683E">Taken 6:40</span></div>
+      <div class="lv-done"><span class="lv-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex:1;font-size:19px;font-weight:700">After breakfast</span><span class="lv-body" style="font-size:16px;color:#12683E">Taken 8:12</span></div>
+    </section>
+  </main>
 
-  <div class="bottom" style="padding:10px 18px 22px;background:inherit">
-    <button type="button" class="lv-btn-secondary" onclick="speak('Calling Priya now.');showToast('Calling Priya...')">
-      <svg viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call Priya
+  <div class="bottom" style="padding:8px 20px 24px">
+    <button type="button" class="lv-btn-secondary" onclick="speak('Calling Priya now.');showToast('Calling Priya…')">
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call Priya
     </button>
   </div>
-  <div class="toast" id="toast"><span id="toastMsg"></span></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span></div>
 </div>
 <script>
   function speak(text){
     if('speechSynthesis' in window){
-      window.speechSynthesis.cancel();
-      const u=new SpeechSynthesisUtterance(text);
-      u.rate=0.92;
-      window.speechSynthesis.speak(u);
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text); u.rate=0.92; speechSynthesis.speak(u);
     }
-    showToast('Reading aloud...');
   }
   function markTaken(){
     const card=document.getElementById('nowCard');
-    card.style.background='#E4F5EB';
-    card.style.borderColor='#12683E';
-    document.getElementById('nowBadge').textContent='✓ TAKEN · 1:01 PM';
-    document.getElementById('nowBadge').style.background='#12683E';
-    document.getElementById('nowTitle').textContent='Priya notified';
-    document.getElementById('nowSub').textContent='Next medicine at 8:30 PM';
-    document.getElementById('nowActions').innerHTML='<button type="button" class="lv-btn-secondary" onclick="undoTaken()">Undo if by mistake</button>';
-    speak('Thank you Amma. Recorded as taken and Priya is notified.');
-  }
-  function undoTaken(){ location.reload(); }
-  function toggleHC(){
-    const phone=document.getElementById('lvPhone');
-    const on=phone.classList.toggle('hc');
-    const btn=document.getElementById('hcToggle');
-    btn.setAttribute('aria-pressed',String(on));
-    btn.textContent=on?'Aa Standard':'Aa Contrast';
+    card.style.background='linear-gradient(160deg,#F1FAEC 0%,#CFEFD9 100%)';
+    card.style.boxShadow='0 14px 32px rgba(43,163,106,.16)';
+    document.getElementById('nowTray').outerHTML='<div aria-hidden="true" style="width:84px;height:84px;border-radius:50%;background:#2BA36A;color:#fff;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" style="width:42px;height:42px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg></div>';
+    const badge=document.getElementById('nowBadge');
+    badge.textContent='Taken · 1:01 PM'; badge.style.color='#12683E';
+    document.getElementById('nowTitle').textContent='Well done, Amma';
+    document.getElementById('nowSub').textContent='Priya has been told';
+    document.getElementById('nowActions').innerHTML='<button type="button" class="lv-btn-secondary" onclick="location.reload()">Undo — I didn’t take it</button>';
+    speak('Thank you Amma. Priya has been told.');
+    showToast('Saved. Priya has been told.');
   }
   let toastTimer;
   function showToast(msg){
     const t=document.getElementById('toast');
     document.getElementById('toastMsg').textContent=msg;
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+    t.classList.add('show'); clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
   }
 </script>
 </body></html>
