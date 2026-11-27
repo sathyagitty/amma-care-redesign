@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Amma Care · Case study</title>
+<meta name="description" content="Amma Care: a medicine-care app shared between an elderly parent with low vision and her children. Case study and interactive prototype."/>
+<meta property="og:title" content="Amma Care · Case study"/>
+<meta property="og:description" content="Swipe, tap or speak, never type. A medicine-care prototype for elderly parents and the children who look after them."/>
+<meta property="og:image" content="img/case/05-parent-home.webp"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Doto:wght@800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+<style>
+  body{background:#F6F4F1;margin:0}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  header.hero{background:radial-gradient(80% 120% at 100% 0%,#FFE1C4 0%,rgba(255,225,196,0) 60%),#F6F4F1;padding:64px 0 48px}
+  .kicker{font-size:var(--t-caption);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--warn-ink)}
+  h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;letter-spacing:-.025em;line-height:1.1;margin-top:16px;max-width:18ch;text-wrap:balance}
+  .lede{font-size:1.125rem;line-height:1.55;color:var(--ink-2);margin-top:16px;max-width:60ch;text-wrap:pretty}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:32px;font-size:var(--t-body)}
+  .meta div span{display:block;font-size:var(--t-caption);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+  .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+  .cta a{width:auto}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:var(--t-display);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+  h3{font-size:var(--t-title);font-weight:700;letter-spacing:-.01em;line-height:1.25}
+  .sec-k{font-size:var(--t-caption);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+  p.body{font-size:1rem;line-height:1.6;color:var(--ink-2);max-width:65ch;margin-top:16px;text-wrap:pretty}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:32px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:32px}
+  .tile{background:#fff;border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+  .tile h3{font-size:var(--t-heading);font-weight:700}
+  .tile p{font-size:var(--t-body);line-height:1.55;color:var(--ink-2);margin-top:8px}
+  .num{font-family:var(--dot);font-size:2.5rem;line-height:1;color:var(--ink)}
+  .feature{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;margin-top:48px}
+  .feature.flip{grid-template-columns:auto minmax(0,1fr)}
+  .feature.flip .shots{order:-1}
+  .shots{display:flex;gap:16px}
+  .shots img{width:200px;height:auto;display:block;border-radius:28px;box-shadow:0 0 0 6px #fff,0 0 0 7px #DAD6CF,0 18px 32px -12px rgba(60,40,20,.25)}
+  .feature ul{margin:16px 0 0;padding-left:20px;color:var(--ink-2);font-size:var(--t-body);line-height:1.6;max-width:52ch}
+  .feature li{margin-top:8px}
+  .feature li b{color:var(--ink)}
+  .tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:999px;font-size:var(--t-caption);font-weight:700;margin-bottom:8px}
+  .swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .sw{width:72px}
+  .sw i{display:block;height:48px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(20,21,24,.08)}
+  .sw b{display:block;font-size:var(--t-caption);margin-top:8px}
+  .sw span{display:block;font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse;margin-top:16px;font-size:var(--t-body)}
+  th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}
+  th{font-size:var(--t-caption);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+  td{font-variant-numeric:tabular-nums}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:32px 0 0;display:grid;gap:16px}
+  .steps li{counter-increment:s;background:#fff;border-radius:20px;padding:16px 24px 16px 64px;position:relative;box-shadow:var(--shadow);font-size:var(--t-body);line-height:1.55;color:var(--ink-2)}
+  .steps li::before{content:counter(s);position:absolute;left:24px;top:16px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+  .steps b{color:var(--ink)}
+  .refs a{color:var(--ink);font-weight:600}
+  footer{padding:40px 0 64px;border-top:1px solid var(--line);font-size:var(--t-caption);color:var(--ink-3);line-height:1.6}
+  @media (max-width:760px){.feature,.feature.flip{grid-template-columns:1fr}.feature.flip .shots{order:0}.shots{overflow-x:auto;padding:8px 4px 16px}.shots img{width:180px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Case study · Hackathon prototype</div>
+    <h1>Amma Care: medicine care shared between a parent and her children</h1>
+    <p class="lede">Amma is 64, has type 2 diabetes and high blood pressure, and her eyesight is fading. Her daughter Priya lives in another city. Amma Care gives each of them the app they actually need: a calm, no-typing app for Amma, and a clear oversight app for Priya.</p>
+    <div class="meta">
+      <div><span>Role</span>Product design, prototyping</div>
+      <div><span>Scope</span>24 interactive screens, 2 apps</div>
+      <div><span>Tools</span>HTML/CSS/JS, Mobbin, Playwright</div>
+      <div><span>Track</span>DS-04 · Health records for elderly parents</div>
+    </div>
+    <div class="cta">
+      <a class="btn dark" href="./">Open the prototype</a>
+      <a class="btn light" href="https://github.com/sathyagitty/amma-care-redesign" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section><div class="wrap">
+  <div class="sec-k">The problem</div>
+  <h2>Two people, one medicine routine, and nobody sees the whole picture</h2>
+  <p class="body">Elderly parents often see several specialists who each prescribe separately. Reports arrive as WhatsApp photos. Children try to manage it all from a distance by phone. Medicine apps are built for one tech-confident user who types. That leaves the parent struggling with small text and forms, and the child guessing whether a dose was taken.</p>
+  <div class="grid3">
+    <div class="tile"><h3>Amma can't use typical apps</h3><p>Small text, forms and medicine names she can't read. She recognises her tablets by how they look, not what they're called.</p></div>
+    <div class="tile"><h3>Priya only finds out late</h3><p>A missed dose surfaces in the evening phone call. A doubled dose may never surface at all.</p></div>
+    <div class="tile"><h3>Doctors get fragments</h3><p>Each specialist sees part of the list. Allergies and same-molecule duplicates slip through between them.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-k">Principles</div>
+  <h2>Four rules that shaped every screen</h2>
+  <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div class="tile"><div class="num">01</div><h3 style="margin-top:16px">Swipe, tap or speak. Never type.</h3><p>The parent app has no text fields at all. Confirming a dose is a deliberate swipe, so a stray tap can't log it.</p></div>
+    <div class="tile"><div class="num">02</div><h3 style="margin-top:16px">One job per screen</h3><p>Each parent screen asks one question and has one main action, in large type with voice read-back.</p></div>
+    <div class="tile"><div class="num">03</div><h3 style="margin-top:16px">Recognise the pill, not the name</h3><p>Real tablet photos taken by the caregiver replace drug names everywhere Amma looks.</p></div>
+    <div class="tile"><div class="num">04</div><h3 style="margin-top:16px">Only errors get colour</h3><p>Normal events stay neutral. Missed doses, allergies and conflicts are the only things in red, so they can't be missed.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-k">The solution</div>
+  <h2>What we built</h2>
+
+  <div class="feature">
+    <div>
+      <span class="tag" style="background:var(--ok-soft);color:var(--ok-ink)">Parent app</span>
+      <h3>A home screen that answers “what do I take now?”</h3>
+      <ul>
+        <li><b>Swipe to confirm.</b> A green track with an animated hint. A tap only explains, a half swipe springs back, and Enter works for keyboard users.</li>
+        <li><b>Double-dose lockout.</b> Once taken, the slot says “Already taken at 1:01 PM. Do not take another.”</li>
+        <li><b>Talk, Doctor, Emergency.</b> Three large tap targets cover everything else.</li>
+      </ul>
+    </div>
+    <div class="shots"><img src="img/case/05-parent-home.webp" alt="Parent home screen with swipe to confirm" loading="lazy"/><img src="img/case/06-parent-reminder.webp" alt="Full-screen medicine reminder" loading="lazy"/></div>
+  </div>
+
+  <div class="feature flip">
+    <div class="shots"><img src="img/case/08-prescription-diff.webp" alt="Prescription changes: stopped, dose changed, added" loading="lazy"/><img src="img/case/09-safety-check.webp" alt="Allergy and duplicate medicine check" loading="lazy"/></div>
+    <div>
+      <span class="tag" style="background:var(--bad-soft);color:var(--bad-ink)">Safety loop</span>
+      <h3>Every new prescription is checked before it reaches Amma</h3>
+      <ul>
+        <li><b>Prescription changes.</b> After a visit, Priya sees what was stopped, changed and added, and nothing goes to Amma’s phone until she sends it.</li>
+        <li><b>Allergy and duplicate check.</b> It catches a sulfa drug against a sulfa allergy, and two brands of the same molecule from two specialists.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div>
+      <span class="tag" style="background:var(--warn-soft);color:var(--warn-ink)">Caregiver app</span>
+      <h3>From “did she take it?” to the full story</h3>
+      <ul>
+        <li><b>Escalation ladder.</b> Voice reminder, then a full-screen alert, then Priya, then her brother, then a neighbour. It skips whoever is busy.</li>
+        <li><b>Health story.</b> HbA1c plotted against medicine changes and missed doses, so a doctor gets context in seconds.</li>
+      </ul>
+    </div>
+    <div class="shots"><img src="img/case/11-escalation.webp" alt="Missed-dose escalation ladder" loading="lazy"/><img src="img/case/16-health-story.webp" alt="HbA1c health story chart" loading="lazy"/></div>
+  </div>
+
+  <div class="feature flip">
+    <div class="shots"><img src="img/case/23-parent-emergency.webp" alt="Emergency screen with QR code" loading="lazy"/><img src="img/case/24-emergency-summary.webp" alt="What a paramedic sees after scanning" loading="lazy"/></div>
+    <div>
+      <span class="tag" style="background:var(--bad-soft);color:var(--bad-ink)">Emergency</span>
+      <h3>A QR code a paramedic can scan</h3>
+      <ul>
+        <li><b>One tap.</b> Emergency alerts the family, shares location and shows a large QR code.</li>
+        <li><b>Works offline.</b> The code itself carries the allergy, conditions, medicines and a contact. A link opens the full record with the time each medicine was last taken.</li>
+        <li><b>Lock screen.</b> The same medical ID is readable without unlocking.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div>
+      <span class="tag" style="background:var(--fill);color:var(--ink-2)">Low vision</span>
+      <h3>A display tuned to her eyes, set from Priya’s phone</h3>
+      <ul>
+        <li><b>Low glare</b> for cataracts: amber on charcoal, no pure white.</li>
+        <li><b>Big and wide</b> for macular degeneration: full-width content and shape-coded status.</li>
+        <li><b>Familiar devices.</b> Amma points her phone at her BP machine, and the app shows the same LCD she already knows.</li>
+      </ul>
+    </div>
+    <div class="shots"><img src="img/case/19-parent-low-glare.webp" alt="Low-glare preset" loading="lazy"/><img src="img/case/14-parent-snap-bp.webp" alt="Snap the BP machine" loading="lazy"/></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-k">Design system</div>
+  <h2>Warm, quiet, and strict about spacing</h2>
+  <p class="body">We started from a moodboard of warm gradients and soft surfaces. The stock green and red clashed with the peach palette, so we rebuilt the status colours in OKLCH with warmer hues, keeping every text pair above 4.5:1 contrast.</p>
+  <div class="swatches">
+    <div class="sw"><i style="background:var(--sunset)"></i><b>Needs action</b><span>sunset</span></div>
+    <div class="sw"><i style="background:#3F6730"></i><b>Success</b><span>#3F6730</span></div>
+    <div class="sw"><i style="background:#C55243"></i><b>Danger</b><span>#C55243</span></div>
+    <div class="sw"><i style="background:#E8761E"></i><b>Accent</b><span>#E8761E</span></div>
+    <div class="sw"><i style="background:#141518"></i><b>Ink</b><span>#141518</span></div>
+    <div class="sw"><i style="background:#F6F4F1"></i><b>Surface</b><span>#F6F4F1</span></div>
+  </div>
+  <div class="grid2">
+    <div class="tile">
+      <h3>Two type scales, one per user</h3>
+      <table>
+        <tr><th>Role</th><th>Caregiver</th><th>Parent</th></tr>
+        <tr><td>Display</td><td>28 / 700</td><td>32 / 800</td></tr>
+        <tr><td>Title</td><td>20 / 700</td><td>26 / 800</td></tr>
+        <tr><td>Heading</td><td>16 / 600</td><td>22 / 800</td></tr>
+        <tr><td>Body</td><td>14 / 400</td><td>18 / 600</td></tr>
+        <tr><td>Caption</td><td>12 / 500</td><td>15 / 700</td></tr>
+      </table>
+    </div>
+    <div class="tile">
+      <h3>Measured, not eyeballed</h3>
+      <p>A Playwright audit measured every screen, then we fixed what it found.</p>
+      <table>
+        <tr><th></th><th>Before</th><th>After</th></tr>
+        <tr><td>Type size/weight pairs</td><td>62</td><td>29</td></tr>
+        <tr><td>Spacing values</td><td>20</td><td>5 (8px grid)</td></tr>
+        <tr><td>Layout issues</td><td>12</td><td>0</td></tr>
+      </table>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-k">Process</div>
+  <h2>How it evolved</h2>
+  <ol class="steps">
+    <li><b>Research on Mobbin.</b> We studied medication, lab-result and reminder patterns in <span class="refs"><a href="https://mobbin.com/screens/19cc770b-a386-48a5-9d6b-7a46a8c98685" target="_blank" rel="noopener">Apple Health</a>, <a href="https://mobbin.com/screens/95f9bc43-c218-4b83-b008-5a451404b138" target="_blank" rel="noopener">GoodRx</a>, <a href="https://mobbin.com/screens/c5491ab9-d410-4863-a6ae-23c8601eb021" target="_blank" rel="noopener">Superpower</a>, <a href="https://mobbin.com/screens/e03e1640-f2f1-4bf3-9052-edcd066eddbd" target="_blank" rel="noopener">WHOOP</a> and <a href="https://mobbin.com/screens/66319075-c4ff-4dd5-a51f-98be09277786" target="_blank" rel="noopener">Alma</a>.</span></li>
+    <li><b>Dark to light.</b> The first pass was a dark UI. A warm moodboard turned it into a light system of soft gradients.</li>
+    <li><b>Removing noise.</b> We dropped heavy 2px outlines, repeated labels and a contrast toggle. Contrast now comes from text, not borders.</li>
+    <li><b>Tap became swipe.</b> A tap could log a dose by accident, so confirming became a deliberate green swipe with a gesture hint.</li>
+    <li><b>Only errors in colour.</b> In the health timeline, only missed doses are red; everything else is ink.</li>
+    <li><b>Real things.</b> We replaced drawn pills with real tablet photos and built a lifelike BP monitor Amma already recognises.</li>
+    <li><b>System pass.</b> We unified everything on an 8px grid and role-based type scales, and fixed copy for consistency and plain language.</li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-k">Accessibility</div>
+  <h2>Built for the person with the hardest time</h2>
+  <div class="grid3">
+    <div class="tile"><h3>Contrast measured</h3><p>Every status colour pair was computed, not eyeballed. Body text is at least 4.5:1, and parent text is mostly 7:1 or more.</p></div>
+    <div class="tile"><h3>Big targets, no traps</h3><p>Parent controls are 48px or larger. Swipe has a keyboard path and a voice path, and every icon button has a spoken label.</p></div>
+    <div class="tile"><h3>Motion is optional</h3><p>Gesture hints, pulses and glows switch off under the reduce-motion setting.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-k">What’s next</div>
+  <h2>Before this meets a real patient</h2>
+  <div class="grid3">
+    <div class="tile"><h3>Test with seniors</h3><p>Run moderated sessions with parents over 60, focusing on the swipe, voice chat and the emergency flow.</p></div>
+    <div class="tile"><h3>Clinical review</h3><p>Have a pharmacist or doctor validate the allergy and duplicate rules and the wording of every warning.</p></div>
+    <div class="tile"><h3>Privacy by design</h3><p>The emergency QR should carry a short-lived, signed link. Family members should get per-person access with an audit trail.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  Prototype for a hackathon. All names, medicines and readings are sample data. This is not medical advice and not a medical device.
+  <br/>Prototype: <a href="./" style="color:var(--ink)">all 24 screens</a> · Code: <a href="https://github.com/sathyagitty/amma-care-redesign" style="color:var(--ink)" target="_blank" rel="noopener">github.com/sathyagitty/amma-care-redesign</a>
+</div></footer>
+</body>
+</html>
