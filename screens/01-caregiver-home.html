@@ -2,60 +2,119 @@
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Caregiver · Home</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Doto:wght@700;800;900&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="../styles.css"/></head>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+  .quick-menu{position:absolute;top:98px;right:18px;z-index:6;background:#fff;border-radius:20px;padding:6px;box-shadow:0 14px 32px rgba(20,21,24,.16);border:1px solid var(--line);display:none;min-width:186px}
+  .quick-menu.open{display:block}
+  .quick-menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+  .quick-menu a:hover{background:var(--fill)}
+</style>
+</head>
 <body class="screen">
 <div class="phone">
-  <div class="status"><span>9:41</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+  <div class="status"><span>1:30</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+
+  <div class="quick-menu" id="quickMenu" role="menu">
+    <a href="02-add-medicine.html"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg>Add medicine</a>
+    <a href="07-upload-report.html"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 16V4M7 9l5-5 5 5M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>Upload report</a>
+  </div>
+
   <div class="scroll">
     <div class="between">
       <div class="hstack">
         <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FFD3A8,#F59E6B);display:grid;place-items:center;font-weight:700;color:#5A2A0C">K</div>
         <div><div class="xs faint">Caring for</div><div class="md b">Amma · Kamala, 64</div></div>
       </div>
-      <div class="icon-btn dark"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+      <button class="icon-btn dark" aria-label="Quick add medicine or report" onclick="document.getElementById('quickMenu').classList.toggle('open')">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
     </div>
 
-    <div class="title" style="margin:16px 2px 14px;font-size:26px">Good afternoon, <span class="faint">Priya</span></div>
+    <div class="title" style="margin:14px 2px 12px;font-size:26px">Good afternoon, <span class="faint">Priya</span></div>
 
     <!-- attention card -->
-    <div class="sunset" style="border-radius:28px;padding:18px;position:relative;overflow:hidden">
-      <div style="position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(255,255,255,.45)"></div>
-      <div style="position:absolute;right:-10px;top:-10px;width:100px;height:100px;border-radius:50%;border:1px solid rgba(255,255,255,.45)"></div>
-      <span class="chip" style="background:rgba(255,255,255,.55);color:#7A3A0A">● Needs attention · 1:30 PM</span>
-      <div style="font-size:21px;font-weight:600;letter-spacing:-.02em;margin-top:12px;line-height:1.25">After-lunch BP tablet<br>not confirmed</div>
-      <div class="sm" style="opacity:.75;margin-top:6px;line-height:1.4">Your voice reminder played at 1:00. No reply for 30 min.</div>
-      <div class="hstack" style="margin-top:14px;gap:8px">
-        <button class="btn sm dark"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call Amma</button>
-        <button class="btn sm soft">She took it</button>
+    <div id="alertCard" class="sunset" style="border-radius:26px;padding:16px 18px;position:relative;overflow:hidden">
+      <div style="position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;border:1px solid rgba(255,255,255,.45)"></div>
+      <div style="position:absolute;right:-10px;top:-10px;width:94px;height:94px;border-radius:50%;border:1px solid rgba(255,255,255,.45)"></div>
+      <span id="alertChip" class="chip" style="background:rgba(255,255,255,.78);color:#7A3A0A">● Needs attention · 1:30 PM</span>
+      <div id="alertTitle" style="font-size:20px;font-weight:600;letter-spacing:-.02em;margin-top:10px;line-height:1.25">After-lunch BP tablet<br>not confirmed</div>
+      <div id="alertSub" class="sm" style="color:#4A250A;margin-top:6px;line-height:1.4">Your voice reminder played at 1:00. No reply for 30 min.</div>
+      <div id="alertBtns" class="hstack" style="margin-top:12px;gap:8px">
+        <button class="btn sm dark" onclick="showToast('Calling Amma (+91 98••• ••210)...')"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call Amma</button>
+        <button class="btn sm soft" onclick="confirmDose()">She took it</button>
       </div>
     </div>
+
+    <!-- upcoming appointment strip -->
+    <a href="04-doctor-brief.html" class="card between" style="margin-top:10px;padding:12px 14px;text-decoration:none;color:inherit">
+      <div class="hstack" style="gap:10px">
+        <span class="tick ok" style="width:34px;height:34px;border-radius:12px"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+        <div>
+          <div class="sm b">Dr. Meera Rao · Thu 10:30 AM</div>
+          <div class="xs faint">Endocrinologist · Brief ready (LDL ↑)</div>
+        </div>
+      </div>
+      <span class="xs b" style="color:var(--warn-ink)">Brief →</span>
+    </a>
 
     <!-- week -->
-    <div class="card" style="margin-top:12px">
-      <div class="between"><span class="md b">This week</span><span class="sm muted"><b style="color:var(--ink)">25</b>/27 doses</span></div>
-      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:14px;text-align:center;align-items:end">
-        <script>
-          [['M',1],['T',1],['W',.66],['T',1],['F',1],['S',1],['S',.5,1]].forEach(([d,v,t])=>document.write(
-          `<div><div style="height:54px;border-radius:12px;background:var(--fill);position:relative;overflow:hidden">
-             <div style="position:absolute;left:0;right:0;bottom:0;height:${v*100}%;border-radius:12px;background:${t?'linear-gradient(180deg,#FFC067,#FF8A3D)':v<1?'linear-gradient(180deg,#FFD9A8,#F5B26B)':'linear-gradient(180deg,#9BE0B3,#3FB672)'}"></div></div>
-           <div class="xs ${t?'bb':'faint'}" style="margin-top:6px">${d}</div></div>`));
-        </script>
-      </div>
+    <div class="card" style="margin-top:10px;padding:14px 16px">
+      <div class="between"><span class="md b">This week</span><span class="sm muted"><b id="weekCount" style="color:var(--ink)">25</b>/27 doses</span></div>
+      <div id="weekBars" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px;text-align:center;align-items:end"></div>
     </div>
 
-    <div class="eyebrow">Today <span class="faint">2 of 4 done</span></div>
+    <div class="eyebrow">Today <span id="todayCount" class="faint">2 of 4 done</span></div>
     <div class="list">
-      <div class="item"><div class="tick ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div style="flex:1"><div class="md b">Before tea</div><div class="xs faint">Metformin 500 mg</div></div><span class="sm muted">6:40</span></div>
-      <div class="item"><div class="tick ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div style="flex:1"><div class="md b">After breakfast</div><div class="xs faint">Vitamin D3</div></div><span class="sm muted">8:12</span></div>
-      <div class="item"><div class="tick warn"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></div><div style="flex:1"><div class="md b">After lunch</div><div class="xs faint">Amlodipine 5 mg</div></div><span class="chip warn">Waiting</span></div>
+      <div class="item"><div class="tick ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div style="flex:1"><div class="md b">Before tea</div><div class="xs faint">Metformin 500 mg</div></div><span class="sm muted tnum">6:40 AM</span></div>
+      <div class="item"><div class="tick ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div style="flex:1"><div class="md b">After breakfast</div><div class="xs faint">Vitamin D3</div></div><span class="sm muted tnum">8:12 AM</span></div>
+      <div class="item" id="lunchItem"><div id="lunchTick" class="tick warn"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></div><div style="flex:1"><div class="md b">After lunch</div><div class="xs faint">Amlodipine 5 mg</div></div><span id="lunchStatus" class="chip warn">Waiting</span></div>
+      <div class="item"><div class="tick idle"></div><div style="flex:1"><div class="md b">After dinner</div><div class="xs faint">Metformin 500 mg</div></div><span class="sm faint tnum">8:30 PM</span></div>
     </div>
   </div>
 
-  <div class="tabbar">
-    <span class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
-    <span><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg></span>
-    <span><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
-    <span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span>
-  </div>
+  <div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+  <nav class="tabbar" aria-label="Caregiver navigation">
+    <a href="01-caregiver-home.html" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="02-add-medicine.html"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg><span>Meds</span></a>
+    <a href="03-reports.html"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Reports</span></a>
+    <a href="04-doctor-brief.html"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Clinic</span></a>
+  </nav>
 </div>
+<script>
+  const bars=[['M',1],['T',1],['W',.66],['T',1],['F',1],['S',1],['S',.5,1]];
+  document.getElementById('weekBars').innerHTML=bars.map(([d,v,t])=>
+    `<div><div style="height:48px;border-radius:11px;background:var(--fill);position:relative;overflow:hidden">
+      <div style="position:absolute;left:0;right:0;bottom:0;height:${v*100}%;border-radius:11px;background:${t?'linear-gradient(180deg,#FFC067,#FF8A3D)':v<1?'linear-gradient(180deg,#FFD9A8,#F5B26B)':'linear-gradient(180deg,#9BE0B3,#3FB672)'}"></div></div>
+      <div class="xs ${t?'bb':'faint'}" style="margin-top:5px">${d}</div></div>`
+  ).join('');
+
+  let toastTimer;
+  function showToast(msg){
+    const t=document.getElementById('toast');
+    document.getElementById('toastMsg').textContent=msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+  }
+  function confirmDose(){
+    const card=document.getElementById('alertCard');
+    card.className='vital';
+    document.getElementById('alertChip').textContent='✓ Confirmed · 1:31 PM';
+    document.getElementById('alertChip').style.color='#12683E';
+    document.getElementById('alertTitle').innerHTML='Amma is on track<br>for this afternoon';
+    document.getElementById('alertSub').textContent='Marked After-lunch BP tablet as taken. Next dose at 8:30 PM.';
+    document.getElementById('alertBtns').innerHTML='<button class="btn sm light" onclick="undoDose()">Undo</button>';
+    document.getElementById('todayCount').textContent='3 of 4 done';
+    document.getElementById('weekCount').textContent='26';
+    const tick=document.getElementById('lunchTick');
+    tick.className='tick ok';
+    tick.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+    const st=document.getElementById('lunchStatus');
+    st.className='sm muted tnum';
+    st.textContent='1:31 PM';
+    showToast('Confirmed after-lunch dose');
+  }
+  function undoDose(){ location.reload(); }
+</script>
 </body></html>

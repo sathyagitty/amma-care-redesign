@@ -1,33 +1,97 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Parent · Full-screen reminder</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Doto:wght@700;800;900&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="../styles.css"/></head>
+<title>Parent · Full-screen reminder (Low Vision)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+</head>
 <body class="screen">
-<div class="phone" style="background:linear-gradient(180deg,#FFF6EC 0%,#FFE3C6 45%,#FFC48A 78%,#FFB35E 100%);color:#2A1607">
-  <div class="status"><span>1:00</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
-  <div class="scroll" style="padding:4px 22px;display:flex;flex-direction:column;align-items:center;text-align:center">
-    <span class="chip" style="background:rgba(255,255,255,.7);color:#B5520C;height:30px;font-size:13px">🔔 Rings until you confirm</span>
-    <div class="dotnum" style="font-size:96px;margin-top:26px;color:#2A1607">1:00</div>
-    <div style="font-size:28px;font-weight:500;letter-spacing:-.02em;margin-top:12px">Amma, medicine time</div>
+<div class="phone lv-phone" id="lvPhone" style="background:linear-gradient(180deg,#FFFBF5 0%,#FFE6C7 100%);color:#111215">
+  <div class="status" style="color:#111215"><span>1:00</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+  <div class="scroll" style="padding:4px 20px;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <div class="between" style="width:100%">
+      <span class="chip" style="background:#141518;color:#fff;min-height:34px;font-size:14px;font-weight:700;padding:0 14px">🔔 Medicine time</span>
+      <button type="button" id="hcToggle" onclick="toggleHC()" aria-pressed="false"
+        style="min-height:34px;padding:0 12px;border-radius:999px;border:2px solid #141518;background:#fff;color:#111215;font-size:13px;font-weight:700">
+        Aa Contrast
+      </button>
+    </div>
 
-    <div style="margin-top:28px;position:relative;width:160px;height:160px;display:grid;place-items:center">
-      <span style="position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.8)"></span>
-      <span style="position:absolute;inset:18px;border-radius:50%;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.8)"></span>
-      <span style="position:relative;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#E9E6E1);box-shadow:0 10px 24px rgba(181,82,12,.25);display:grid;place-items:center">
-        <span style="width:50px;height:3px;border-radius:2px;background:#D2CEC7"></span></span>
+    <div class="tnum" style="font-size:66px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:20px;color:#111215" id="clockTime">1:00 PM</div>
+    <div style="font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:8px;color:#111215" id="remHeading">Amma, medicine time</div>
+
+    <!-- High-contrast pill card -->
+    <div class="lv-card" id="pillCard" style="width:100%;margin-top:18px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px">
+      <div class="lv-pill-tray" style="width:92px;height:92px;border-radius:24px" aria-hidden="true">
+        <div class="lv-pill-shape" style="width:52px;height:52px"></div>
+      </div>
+      <div>
+        <div style="font-size:24px;font-weight:800;color:#111215" id="pillLabel">1 white tablet</div>
+        <div style="font-size:19px;font-weight:600;color:#2D3139;margin-top:2px" id="pillSub">After lunch · BP tablet</div>
+      </div>
+      <button type="button" class="lv-btn-audio" onclick="speak('Amma, medicine time. Take 1 white BP tablet after lunch.')" style="width:100%">
+        <svg viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Hear Priya's voice
+      </button>
     </div>
-    <div style="font-size:22px;font-weight:600;margin-top:18px">1 white tablet</div>
-    <div class="md" style="opacity:.65;margin-top:2px">After lunch</div>
-    <button class="btn" style="width:auto;padding:0 18px;height:42px;margin-top:14px;background:rgba(255,255,255,.65);color:#2A1607;font-size:15px">
-      <svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg>Listen</button>
   </div>
-  <div class="bottom" style="padding:0 22px 30px">
-    <div style="height:72px;border-radius:999px;background:var(--ink);display:flex;align-items:center;padding:6px">
-      <span style="width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink);flex:none"><svg viewBox="0 0 24 24" style="width:26px;height:26px;stroke-width:2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      <span style="flex:1;text-align:center;font-size:19px;font-weight:600;color:#fff;margin-right:30px">Slide — I took it <span style="opacity:.4">›››</span></span>
-    </div>
-    <button class="btn" style="margin-top:10px;background:none;color:#5A2A0C;font-size:16px;height:44px">Remind me in 10 min</button>
+
+  <div class="bottom" style="padding:10px 20px 24px;display:flex;flex-direction:column;gap:10px" id="remActions">
+    <button type="button" class="lv-btn-primary" style="min-height:72px" onclick="confirmMed()">
+      <svg viewBox="0 0 24 24" style="width:28px;height:28px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg>Yes, I took it
+    </button>
+    <button type="button" class="lv-btn-secondary" onclick="snoozeMed()">
+      ⏰ Remind me in 10 min
+    </button>
+    <button type="button" onclick="speak('Calling Priya now.');showToast('Calling Priya...')"
+      style="min-height:44px;background:none;border:0;color:#111215;font-size:17px;font-weight:700;text-decoration:underline">
+      Need help? Call Priya
+    </button>
   </div>
+  <div class="toast" id="toast"><span id="toastMsg"></span></div>
 </div>
+<script>
+  function speak(text){
+    if('speechSynthesis' in window){
+      window.speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text);
+      u.rate=0.92;
+      window.speechSynthesis.speak(u);
+    }
+    showToast('Playing Priya’s voice reminder...');
+  }
+  function confirmMed(){
+    document.getElementById('remHeading').textContent='✓ Done! Priya notified';
+    const card=document.getElementById('pillCard');
+    card.style.background='#E4F5EB';
+    card.style.borderColor='#12683E';
+    document.getElementById('pillLabel').textContent='After-lunch tablet taken';
+    document.getElementById('pillSub').textContent='Next medicine at 8:30 PM';
+    document.getElementById('remActions').innerHTML=
+      '<a href="05-parent-home.html" class="lv-btn-primary" style="text-decoration:none">Go to Home</a>'+
+      '<button type="button" class="lv-btn-secondary" onclick="location.reload()">Undo if by mistake</button>';
+    speak('Thank you Amma. Recorded as taken.');
+  }
+  function snoozeMed(){
+    document.getElementById('remHeading').textContent='Snoozed for 10 min';
+    document.getElementById('pillSub').textContent='Will remind you again at 1:10 PM';
+    document.getElementById('remActions').innerHTML=
+      '<button type="button" class="lv-btn-primary" onclick="confirmMed()">Actually, I took it now</button>'+
+      '<button type="button" class="lv-btn-secondary" onclick="location.reload()">Reset</button>';
+    speak('Okay Amma, I will remind you again in 10 minutes.');
+  }
+  function toggleHC(){
+    const phone=document.getElementById('lvPhone');
+    const on=phone.classList.toggle('hc');
+    const btn=document.getElementById('hcToggle');
+    btn.setAttribute('aria-pressed',String(on));
+    btn.textContent=on?'Aa Standard':'Aa Contrast';
+  }
+  let toastTimer;
+  function showToast(msg){
+    const t=document.getElementById('toast');
+    document.getElementById('toastMsg').textContent=msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+  }
+</script>
 </body></html>

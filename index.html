@@ -1,36 +1,62 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Amma Care — Screens</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<title>Amma Care · DS-04 Health Records for Elderly Parents</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
   *{box-sizing:border-box;margin:0}
-  body{font-family:Inter,system-ui,sans-serif;background:#ECE9E4;color:#141518;padding:48px 40px 80px}
+  body{font-family:Inter,system-ui,sans-serif;background:#ECE9E4;color:#141518;padding:42px 36px 80px}
+  .hero{max-width:1360px;margin:0 auto 36px;padding:24px 28px;background:#fff;border-radius:24px;box-shadow:0 4px 18px rgba(20,21,24,.06)}
+  .badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#FFEEDF;color:#9A4204;margin-bottom:10px}
   h1{font-size:28px;font-weight:700;letter-spacing:-.02em}
-  p{color:#6b707a;font-size:14px;margin:6px 0 28px}
-  .row{display:flex;flex-wrap:wrap;gap:28px;margin-bottom:64px}
+  h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:8px}
+  .sub{color:#4B505A;font-size:14px;margin:6px 0 0;line-height:1.5}
+  .pillars{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .pillar{font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:#F6F4F1;color:#141518;border:1px solid #E6E2DC}
+  .section{max-width:1360px;margin:0 auto 54px}
+  .section p{color:#4B505A;font-size:14px;margin:6px 0 24px}
+  .row{display:flex;flex-wrap:wrap;gap:24px}
   figure{width:420px}
-  figcaption{display:flex;justify-content:space-between;font-size:13px;color:#5D626C;margin-bottom:4px;padding:0 20px}
-  figcaption a{color:#E8761E;font-weight:600;text-decoration:none}
+  figcaption{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#4B505A;font-weight:600;margin-bottom:4px;padding:0 20px}
+  figcaption a{color:#9A4204;font-weight:700;text-decoration:none}
+  figcaption a:hover{text-decoration:underline}
   iframe{width:420px;height:822px;border:0;display:block}
 </style></head><body>
-<h1>Caregiver mode</h1>
-<p>Light and warm. Sunset gradient = needs action, green gradient = health is on track, dark pill = the one main action.</p>
-<div class="row">
-    <figure><figcaption><span>Caregiver · Home</span><a href="screens/01-caregiver-home.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/01-caregiver-home.html" title="Caregiver · Home"></iframe></figure>
-    <figure><figcaption><span>Caregiver · Add medicine</span><a href="screens/02-add-medicine.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/02-add-medicine.html" title="Caregiver · Add medicine"></iframe></figure>
-    <figure><figcaption><span>Caregiver · Reports</span><a href="screens/03-reports.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/03-reports.html" title="Caregiver · Reports"></iframe></figure>
-    <figure><figcaption><span>Caregiver · Doctor brief</span><a href="screens/04-doctor-brief.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/04-doctor-brief.html" title="Caregiver · Doctor brief"></iframe></figure>
+<div class="hero">
+  <span class="badge">DS-04 · Health records for elderly parents</span>
+  <h1>Amma Care — Interactive UX Prototype</h1>
+  <p class="sub">Shared medicines, reminders, reports, and clinic visits between child and parent. All screens below are interactive—click buttons, toggle meal times, upload files, test voice readouts, and try the high-contrast low-vision mode.</p>
+  <div class="pillars">
+    <span class="pillar">1. Medicine-reminder flow (Caregiver → Parent)</span>
+    <span class="pillar">2. Report &amp; prescription upload + Doctor brief</span>
+    <span class="pillar">3. Low-vision Parent view (WCAG AAA contrast, 1-tap, voice)</span>
+  </div>
 </div>
-<h1>Parent mode — zero navigation</h1>
-<p>One screen, one decision. Large type, one big action, voice everywhere.</p>
-<div class="row">
-    <figure><figcaption><span>Parent · Home</span><a href="screens/05-parent-home.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/05-parent-home.html" title="Parent · Home"></iframe></figure>
-    <figure><figcaption><span>Parent · Full-screen reminder</span><a href="screens/06-parent-reminder.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/06-parent-reminder.html" title="Parent · Full-screen reminder"></iframe></figure>
+
+<div class="section">
+  <h2>Caregiver mode (Priya · Daughter)</h2>
+  <p>Warm, scannable oversight: labeled navigation, upcoming clinic visit, multi-dose medicine setup with voice preview, and report/prescription upload.</p>
+  <div class="row">
+    <figure><figcaption><span>01 · Caregiver Home</span><a href="screens/01-caregiver-home.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/01-caregiver-home.html" title="Caregiver · Home"></iframe></figure>
+    <figure><figcaption><span>02 · Medicine-Reminder Setup</span><a href="screens/02-add-medicine.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/02-add-medicine.html" title="Caregiver · Add medicine"></iframe></figure>
+    <figure><figcaption><span>03 · Upload Report / Rx</span><a href="screens/07-upload-report.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/07-upload-report.html" title="Caregiver · Upload report"></iframe></figure>
+    <figure><figcaption><span>04 · Reports &amp; Simple Summary</span><a href="screens/03-reports.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/03-reports.html" title="Caregiver · Reports"></iframe></figure>
+    <figure><figcaption><span>05 · Doctor Brief (Clinic Mode)</span><a href="screens/04-doctor-brief.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/04-doctor-brief.html" title="Caregiver · Doctor brief"></iframe></figure>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Parent mode — Designed for low vision (Amma · 64)</h2>
+  <p>Zero navigation clutter. Solid bold typography (no blurry dot-matrix numerals), WCAG AAA contrast + Aa Contrast toggle, high-contrast pill visuals, voice readout on every card, single-tap confirmation (replacing horizontal slide), and one-tap Call Priya.</p>
+  <div class="row">
+    <figure><figcaption><span>06 · Parent Home (Low Vision)</span><a href="screens/05-parent-home.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/05-parent-home.html" title="Parent · Home (Low Vision)"></iframe></figure>
+    <figure><figcaption><span>07 · Full-Screen Reminder (Low Vision)</span><a href="screens/06-parent-reminder.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/06-parent-reminder.html" title="Parent · Full-screen reminder (Low Vision)"></iframe></figure>
+  </div>
 </div>
 </body></html>

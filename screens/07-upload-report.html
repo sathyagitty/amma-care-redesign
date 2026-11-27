@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Caregiver · Upload report</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--fill);padding:4px;border-radius:999px;margin-top:8px}
+  .seg button{height:36px;border-radius:999px;border:0;background:transparent;font-size:13px;font-weight:600;color:var(--ink-2)}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(20,21,24,.1)}
+  .dropzone{border:2px dashed #C7C1B7;border-radius:24px;padding:18px 14px;text-align:center;background:#FCFBF9;margin-top:12px;transition:border-color .15s,background .15s}
+  .dropzone.ready{border-style:solid;border-color:#12683E;background:#F3FBF6}
+  .src-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .src-btn{border-radius:16px;border:1px solid var(--line);background:#fff;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink)}
+  .src-btn svg{width:18px;height:18px}
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+  .toggle-row:last-child{border-bottom:0}
+  .switch{width:42px;height:24px;border-radius:999px;background:#D6D2CA;position:relative;border:0;transition:background .15s;flex:none}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+  .switch.on{background:#12683E}
+  .switch.on::after{transform:translateX(18px)}
+</style>
+</head>
+<body class="screen">
+<div class="phone">
+  <div class="status"><span>9:41</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+  <div class="scroll">
+    <div class="navbar">
+      <a href="03-reports.html" class="icon-btn" aria-label="Back to reports"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <div class="t">Upload record</div>
+      <div style="width:42px"></div>
+    </div>
+
+    <div class="seg" role="tablist" aria-label="Document type">
+      <button type="button" id="tabLab" class="on" onclick="setDocType('lab')">Lab report</button>
+      <button type="button" id="tabRx" onclick="setDocType('rx')">Prescription</button>
+    </div>
+
+    <div class="dropzone ready" id="dropzone">
+      <input type="file" id="fileInput" accept="image/*,.pdf" style="display:none" onchange="handleFile(this)"/>
+      <div class="hstack" style="justify-content:center;gap:8px">
+        <span class="chip ok" id="fileBadge">✓ Ready to review</span>
+      </div>
+      <div class="md bb" id="fileName" style="margin-top:8px">Apollo_BloodTest_26Nov.pdf</div>
+      <div class="xs muted" id="fileMeta" style="margin-top:2px">2 pages · Imported from WhatsApp · Auto-read</div>
+      <div class="src-row">
+        <button type="button" class="src-btn" onclick="document.getElementById('fileInput').click()">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>PDF / File
+        </button>
+        <button type="button" class="src-btn" onclick="simulateImport('camera')">
+          <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Camera
+        </button>
+        <button type="button" class="src-btn" onclick="simulateImport('whatsapp')">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20l1.1-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <div class="eyebrow">Extracted values <span class="faint">Tap to verify</span></div>
+    <div class="list" id="extractedList"></div>
+
+    <div class="eyebrow">Share &amp; simplify</div>
+    <div class="card" style="padding:4px 16px">
+      <div class="toggle-row">
+        <div>
+          <div class="sm b">Plain-words update for Amma</div>
+          <div class="xs faint" id="ammaSummaryHint">“Sugar is better · Cholesterol up slightly”</div>
+        </div>
+        <button type="button" class="switch on" aria-label="Share simple summary with Amma" onclick="this.classList.toggle('on')"></button>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="sm b">Pin to Dr. Rao's clinic brief</div>
+          <div class="xs faint">Thu 10:30 AM appointment</div>
+        </div>
+        <button type="button" class="switch on" aria-label="Pin to doctor brief" onclick="this.classList.toggle('on')"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom hstack" style="gap:8px">
+    <a href="03-reports.html" class="btn light" style="width:120px;text-decoration:none">Cancel</a>
+    <button class="btn dark" onclick="saveUpload()">Save &amp; share</button>
+  </div>
+  <div class="toast" id="toast"><span id="toastMsg"></span><a href="03-reports.html" style="color:#FFC94A;text-decoration:none">View →</a></div>
+</div>
+<script>
+  const presets={
+    lab:{
+      file:'Apollo_BloodTest_26Nov.pdf',
+      meta:'2 pages · Imported from WhatsApp · Auto-read',
+      hint:'“Sugar is better · Cholesterol up slightly”',
+      items:[
+        {k:'HbA1c (3-mo sugar)',v:'7.4 %',tag:'Better',cls:'ok',on:true},
+        {k:'Fasting sugar',v:'132 mg/dL',tag:'Better',cls:'ok',on:true},
+        {k:'LDL cholesterol',v:'128 mg/dL',tag:'Watch',cls:'warn',on:true}
+      ]
+    },
+    rx:{
+      file:'DrRao_Prescription_Nov.jpg',
+      meta:'Photo · Clear handwriting · 2 medicines found',
+      hint:'Adds Amlodipine 5 mg after lunch to Amma’s reminders',
+      items:[
+        {k:'Amlodipine 5 mg',v:'1 tab · After lunch',tag:'New',cls:'warn',on:true},
+        {k:'Metformin 500 mg',v:'1 tab · Tea & dinner',tag:'Active',cls:'ok',on:true},
+        {k:'Next review',v:'In 4 weeks',tag:'Visit',cls:'neutral',on:true}
+      ]
+    }
+  };
+  let current='lab';
+  function renderExtracted(){
+    const p=presets[current];
+    document.getElementById('fileName').textContent=p.file;
+    document.getElementById('fileMeta').textContent=p.meta;
+    document.getElementById('ammaSummaryHint').textContent=p.hint;
+    document.getElementById('extractedList').innerHTML=p.items.map((it,idx)=>
+      `<div class="item" onclick="toggleCheck(${idx})" style="cursor:pointer">
+        <div class="tick ${it.on?'ok':'idle'}">${it.on?'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>':''}</div>
+        <div style="flex:1"><div class="sm b">${it.k}</div><div class="xs muted">${it.v}</div></div>
+        <span class="chip ${it.cls}">${it.tag}</span>
+      </div>`
+    ).join('');
+  }
+  function setDocType(type){
+    current=type;
+    document.getElementById('tabLab').classList.toggle('on',type==='lab');
+    document.getElementById('tabRx').classList.toggle('on',type==='rx');
+    renderExtracted();
+  }
+  function toggleCheck(i){
+    presets[current].items[i].on=!presets[current].items[i].on;
+    renderExtracted();
+  }
+  function handleFile(input){
+    if(input.files&&input.files[0]){
+      presets[current].file=input.files[0].name;
+      presets[current].meta=`Uploaded (${Math.max(1,Math.round(input.files[0].size/1024))} KB) · Auto-extracted`;
+      renderExtracted();
+    }
+  }
+  function simulateImport(src){
+    if(src==='camera'){ setDocType('rx'); }
+    else { setDocType('lab'); }
+  }
+  function saveUpload(){
+    document.getElementById('toastMsg').textContent=current==='lab'?'Report saved & shared!':'Rx synced to reminders!';
+    document.getElementById('toast').classList.add('show');
+  }
+  renderExtracted();
+</script>
+</body></html>
