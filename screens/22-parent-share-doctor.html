@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Parent · Show a new doctor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script src="../vendor/qrcode.js"></script><script src="../patient.js"></script>
+<style>
+  .sum-k{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+  .sum-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .sum-row:last-child{border-bottom:0}
+  .blk{padding:12px 0;border-bottom:1px solid var(--line)}
+  .blk:last-child{border-bottom:0}
+  .sheet{position:absolute;inset:0;background:rgba(20,21,24,.45);display:none;align-items:flex-end;z-index:6}
+  .sheet.show{display:flex}
+  .sheet>div{background:#fff;width:100%;border-radius:32px 32px 0 0;padding:24px 20px 28px;text-align:center}
+</style></head>
+<body class="screen">
+<div class="phone lv-phone">
+  <div class="status"><span>10:20</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+  <div class="navbar" style="padding:0 20px">
+    <a href="05-parent-home.html" class="icon-btn" aria-label="Back to home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <div class="t" style="font-size:19px;font-weight:800">For a new doctor</div><div style="width:42px"></div>
+  </div>
+
+  <main class="scroll" style="padding:12px 20px 8px">
+    <p class="lv-body" style="font-size:17px">Show this screen to the doctor, or send it.</p>
+    <div class="lv-card" style="margin-top:12px;padding:6px 18px" id="summary"></div>
+  </main>
+
+  <div style="padding:10px 20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <button type="button" class="lv-btn-primary" style="font-size:18px;min-height:64px" onclick="sheet(true)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/></svg>Show QR</button>
+    <button type="button" class="lv-btn-secondary" style="font-size:18px;min-height:64px" onclick="share()">
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5"/></svg>Send</button>
+  </div>
+
+  <div class="sheet" id="sheet" onclick="if(event.target===this)sheet(false)">
+    <div role="dialog" aria-label="QR code for the doctor">
+      <p style="font-size:22px;font-weight:800">Doctor, please scan</p>
+      <p class="lv-body" style="font-size:16px;margin-top:4px">Opens Amma's medicine summary</p>
+      <div id="qr" style="display:grid;place-items:center;margin:16px 0"></div>
+      <button type="button" class="lv-btn-secondary" onclick="sheet(false)">Close</button>
+    </div>
+  </div>
+</div>
+<script>
+  const p=PATIENT;
+  document.getElementById('summary').innerHTML=`
+    <div class="blk"><div style="font-size:21px;font-weight:800">${p.name}</div><div class="lv-body" style="font-size:15px">${p.age} · ${p.sex} · Blood ${p.blood}</div></div>
+    <div class="blk"><div class="sum-k" style="color:var(--bad-ink)">Allergy</div><div style="font-size:18px;font-weight:800;color:var(--bad-ink);margin-top:2px">${p.allergies.join(', ')}</div></div>
+    <div class="blk"><div class="sum-k">Conditions</div><div style="font-size:16px;font-weight:600;margin-top:2px">${p.conditions.join(' · ')}</div></div>
+    <div class="blk"><div class="sum-k">Medicines now</div>${p.meds.map(m=>`<div class="sum-row"><b>${m.name}</b><span class="muted">${m.when}</span></div>`).join('')}</div>
+    <div class="blk"><div class="sum-k">Latest tests · ${p.labs[0].date}</div><div style="font-size:16px;font-weight:600;margin-top:2px">${p.labs.map(l=>l.name+' '+l.value).join(' · ')} · BP ${p.vitals.bp}</div></div>
+    <div class="blk"><div class="sum-k">Main doctor</div><div style="font-size:16px;font-weight:600;margin-top:2px">${p.doctors[0].name} · ${p.doctors[0].phone}</div></div>`;
+  renderQR(document.getElementById('qr'), SUMMARY_URL+'?for=doctor', 220);
+  function sheet(on){document.getElementById('sheet').classList.toggle('show',on)}
+  function share(){
+    const text=doctorShareText();
+    if(navigator.share) navigator.share({title:'Patient summary – '+p.name,text}).catch(()=>{});
+    else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+  }
+</script>
+</body></html>

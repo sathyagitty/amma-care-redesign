@@ -3,6 +3,7 @@
 <title>Parent · Full-screen reminder</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="../styles.css"/>
+<script src="../swipe.js"></script>
 </head>
 <body class="screen">
 <!-- Add class "hc" to .phone for the high-contrast variant (caregiver setting) -->
@@ -30,9 +31,7 @@
   </main>
 
   <div class="bottom" id="remActions" style="padding:12px 20px 24px;display:flex;flex-direction:column;gap:12px">
-    <button type="button" class="lv-btn-primary" style="min-height:72px" onclick="confirmMed()">
-      <svg viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg>I took it
-    </button>
+    <div><div class="swipe" id="swipe" data-label="I took it" data-done="Taken"></div><p class="swipe-hint" aria-live="polite"></p></div>
     <button type="button" class="lv-btn-secondary" onclick="snoozeMed()">Remind me in 10 min</button>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite" style="bottom:200px"><span id="toastMsg"></span></div>
@@ -60,9 +59,11 @@
   function snoozeMed(){
     $('remHeading').innerHTML='I’ll remind you<br>at 1:10 PM';
     $('remActions').innerHTML=
-      '<button type="button" class="lv-btn-primary" onclick="confirmMed()">I took it now</button>'+
+      '<div><div class="swipe" id="swipe2" data-label="I took it now" data-done="Taken"></div><p class="swipe-hint" aria-live="polite"></p></div>'+
       '<a href="05-parent-home.html" class="lv-btn-secondary" style="text-decoration:none">Go to home</a>';
+    initSwipe($('swipe2'),()=>setTimeout(confirmMed,600));
     speak('Okay Amma, I will remind you again in 10 minutes.');
   }
+  initSwipe($('swipe'),()=>setTimeout(confirmMed,600));
 </script>
 </body></html>

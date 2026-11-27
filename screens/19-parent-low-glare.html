@@ -3,24 +3,25 @@
 <title>Parent · Home · Low-glare preset</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="../styles.css"/>
+<script src="../swipe.js"></script>
 </head>
 <body class="screen">
-<!-- Low-glare preset for cataracts: set remotely by Priya -->
+<!-- Presets: add class "glare" (low glare) or "hc" (high contrast) to .phone — set remotely by the caregiver -->
 <div class="phone lv-phone glare" id="lvPhone">
-  <div class="status"><span>12:58</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+  <div class="status"><span>1:00</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
 
-  <main class="scroll" style="padding:8px 20px 16px">
+  <main class="scroll" style="padding:8px 20px 12px">
     <h1 class="lv-h1">Hello, Amma</h1>
     <p class="lv-label" style="margin-top:6px;display:flex;align-items:center;gap:8px">
       <span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:var(--ok)"></span>Priya can see your medicines
     </p>
 
-    <!-- NOW: the one thing to do -->
-    <section class="lv-now" id="nowCard" aria-labelledby="nowTitle" style="margin-top:20px">
+    <!-- NOW -->
+    <section class="lv-now" id="nowCard" aria-labelledby="nowTitle" style="margin-top:18px">
       <div class="between">
-        <span class="lv-label" id="nowBadge" style="color:#7A3A0A">Now · 1:00 PM</span>
+        <span class="lv-label" id="nowBadge" style="color:var(--warn-ink)">Now · 1:00 PM</span>
         <button type="button" class="lv-btn-audio" style="background:rgba(255,255,255,.75);border-color:transparent"
-          onclick="speak('Amma, it is 1 PM. After lunch, take 1 white BP tablet.')" aria-label="Hear this medicine">
+          onclick="speak('Amma, it is 1 PM. After lunch, take 1 white BP tablet. Then slide the white circle to the right.')" aria-label="Hear this medicine">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
         </button>
       </div>
@@ -31,14 +32,13 @@
           <p class="lv-body" id="nowSub" style="margin-top:4px">1 white BP tablet</p>
         </div>
       </div>
-      <div id="nowActions" style="margin-top:20px">
-        <button type="button" class="lv-btn-primary" onclick="markTaken()">
-          <svg viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg>I took it
-        </button>
+      <div style="margin-top:18px">
+        <div class="swipe" id="swipe" data-label="I took it" data-done="Taken at 1:01"></div>
+        <p class="swipe-hint" aria-live="polite"></p>
       </div>
     </section>
 
-    <!-- LATER -->
+    <!-- NEXT -->
     <section class="lv-card" aria-labelledby="nextTitle" style="margin-top:12px;padding:16px 16px 16px 20px;display:flex;align-items:center;gap:12px">
       <div style="flex:1">
         <p class="lv-label">Next · 8:30 PM</p>
@@ -51,46 +51,30 @@
     </section>
 
     <!-- DONE -->
-    <section aria-labelledby="doneTitle" style="margin-top:24px;padding:0 4px">
+    <section aria-labelledby="doneTitle" style="margin-top:22px;padding:0 4px">
       <h2 class="lv-label" id="doneTitle" style="margin-bottom:4px">Done today</h2>
-      <div class="lv-done"><span class="lv-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex:1;font-size:19px;font-weight:700">Before tea</span><span class="lv-body" style="font-size:16px;color:var(--ok-ink)">Taken 6:40</span></div>
-      <div class="lv-done"><span class="lv-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex:1;font-size:19px;font-weight:700">After breakfast</span><span class="lv-body" style="font-size:16px;color:var(--ok-ink)">Taken 8:12</span></div>
+      <div class="lv-done"><span class="lv-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex:1;font-size:19px;font-weight:700">Before tea</span><span class="lv-body" style="font-size:16px;color:var(--ok-ink)">6:40</span></div>
+      <div class="lv-done"><span class="lv-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex:1;font-size:19px;font-weight:700">After breakfast</span><span class="lv-body" style="font-size:16px;color:var(--ok-ink)">8:12</span></div>
     </section>
   </main>
 
-  <div class="bottom" style="padding:8px 20px 24px">
-    <button type="button" class="lv-btn-secondary" onclick="speak('Calling Priya now.');showToast('Calling Priya…')">
-      <svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call Priya
-    </button>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span></div>
+  <!-- Dock: everything is a tap or voice. No typing anywhere. -->
+  <nav class="dock" aria-label="Help">
+    <a href="21-parent-voice-chat.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Talk</a>
+    <a href="22-parent-share-doctor.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M12 10v6M9 13h6"/></svg>Doctor</a>
+    <a href="23-parent-emergency.html" class="sos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5h.01"/></svg>Emergency</a>
+  </nav>
 </div>
 <script>
-  function speak(text){
-    if('speechSynthesis' in window){
-      speechSynthesis.cancel();
-      const u=new SpeechSynthesisUtterance(text); u.rate=0.92; speechSynthesis.speak(u);
-    }
-  }
-  function markTaken(){
+  function speak(t){ if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.92;speechSynthesis.speak(u)} }
+  initSwipe(document.getElementById('swipe'), () => {
     const card=document.getElementById('nowCard');
     card.style.background='var(--ok-glare-soft)';
-    card.style.boxShadow='0 14px 32px rgba(98,150,80,.16)';
-    document.getElementById('nowTray').outerHTML='<div aria-hidden="true" style="width:84px;height:84px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" style="width:42px;height:42px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg></div>';
-    const badge=document.getElementById('nowBadge');
-    badge.textContent='Taken · 1:01 PM'; badge.style.color='var(--ok-ink)';
+    const b=document.getElementById('nowBadge'); b.textContent='Done · Priya has been told'; b.style.color='var(--ok-ink)';
     document.getElementById('nowTitle').textContent='Well done, Amma';
-    document.getElementById('nowSub').textContent='Priya has been told';
-    document.getElementById('nowActions').innerHTML='<button type="button" class="lv-btn-secondary" onclick="location.reload()">Undo — I didn’t take it</button>';
+    document.getElementById('nowSub').textContent='Next medicine at 8:30 PM';
+    document.getElementById('nowTray').outerHTML='<div aria-hidden="true" style="width:84px;height:84px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" style="width:42px;height:42px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg></div>';
     speak('Thank you Amma. Priya has been told.');
-    showToast('Saved. Priya has been told.');
-  }
-  let toastTimer;
-  function showToast(msg){
-    const t=document.getElementById('toast');
-    document.getElementById('toastMsg').textContent=msg;
-    t.classList.add('show'); clearTimeout(toastTimer);
-    toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
-  }
+  });
 </script>
 </body></html>

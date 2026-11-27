@@ -175,6 +175,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .tl-dot.lab{background:#fff;border-color:var(--ink)}
 .tl-dot.med{background:var(--fill);border-color:var(--ink-2)}
 .tl-dot.miss{background:var(--bad-soft);border-color:var(--bad)}
+/* "Only errors get colour": normal events are solid ink, anything that did not happen is solid red */
+.tl-dot.event{background:var(--ink);border-color:var(--ink);transform:scale(.6)}
+.tl-dot.error{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:0 0 0 4px var(--bad-soft)}
+.tl-item.error .tl-title{color:var(--bad-ink)}
+.tl-item.error .tl-meta{color:var(--bad-ink);opacity:.85}
 /* switch */
 .switch{width:44px;height:26px;border-radius:999px;background:#D6D2CA;position:relative;border:0;flex:none;transition:background .15s}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
@@ -197,3 +202,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .glare [style*="var(--ok)"]{background:var(--ok-glare) !important}
 .glare .lv-pill-tray{background:linear-gradient(140deg,#4A443E,#2F2B27);box-shadow:none}
 .glare .lv-pill-shape{background:radial-gradient(circle at 35% 30%,#E9DFCF,#BDB2A2)}
+
+/* ---------- Swipe to confirm (parent app) ----------
+   Swipe is deliberate: an accidental tap can't log a dose. Alternatives: Enter/Space on the focused control, or say "I took it" in voice chat. */
+.swipe{position:relative;height:76px;border-radius:999px;background:var(--ink);color:#fff;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:4px}
+.swipe-fill{position:absolute;inset:0;width:76px;border-radius:999px;background:var(--ok);opacity:0;transition:width .25s ease,opacity .2s}
+.swipe-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:64px;font-size:21px;font-weight:700;pointer-events:none;transition:opacity .2s}
+.swipe-label .chev{opacity:.45;margin-left:8px;letter-spacing:-3px}
+.swipe-knob{position:absolute;left:6px;top:6px;width:64px;height:64px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:grab;touch-action:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.swipe-knob svg{width:28px;height:28px;stroke-width:2.8}
+.swipe.dragging .swipe-knob,.swipe.dragging .swipe-fill{transition:none}
+.swipe.dragging .swipe-knob{cursor:grabbing}
+.swipe.done{background:var(--ok)}
+.swipe.done .swipe-knob{color:var(--ok)}
+.swipe-hint{font-size:15px;font-weight:600;color:var(--ink-2);text-align:center;margin-top:8px;min-height:20px}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(34px)}60%{transform:translateX(10px)}}
+  .swipe.nudge .swipe-knob{animation:nudge .9s ease}
+}
+.glare .swipe{background:#FFB547;color:#1A1816}
+.glare .swipe-knob{background:#1A1816;color:#FFB547}
+.glare .swipe-hint{color:#D9B98A}
+.hc .swipe{background:#000;color:#FFE866}
+
+/* parent bottom dock: three tap targets, no typing anywhere */
+.dock{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:10px 16px 22px}
+.dock button,.dock a{min-height:74px;border-radius:22px;border:0;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 15px var(--font);text-decoration:none;box-shadow:var(--shadow)}
+.dock svg{width:26px;height:26px}
+.dock .sos{background:var(--bad);color:#fff}
+.glare .dock button,.glare .dock a{background:#24211E;color:#FFD9A0;box-shadow:none;border:1px solid #3A342E}
+.glare .dock .sos{background:#8E3A2E;color:#FFE3DC}

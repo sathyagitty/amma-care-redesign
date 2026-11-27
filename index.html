@@ -28,12 +28,12 @@
   <div class="pillars">
     <span class="pillar">1. Medicine-reminder flow (Caregiver → Parent)</span>
     <span class="pillar">2. Report &amp; prescription upload + Doctor brief</span>
-    <span class="pillar">3. Low-vision Parent view (WCAG AAA contrast, 1-tap, voice)</span>
+    <span class="pillar">3. Parent app: swipe, tap &amp; voice — never typing</span>
   </div>
 </div>
 
 <div class="section">
-  <h2>Caregiver mode (Priya · Daughter)</h2>
+  <h2>Caregiver app (Priya · daughter)</h2>
   <p>Warm, scannable oversight: labeled navigation, upcoming clinic visit, multi-dose medicine setup with voice preview, and report/prescription upload.</p>
   <div class="row">
     <figure><figcaption><span>01 · Caregiver Home</span><a href="screens/01-caregiver-home.html" target="_blank">Open ↗</a></figcaption>
@@ -50,74 +50,83 @@
 </div>
 
 <div class="section">
-  <h2>Parent mode — Designed for low vision (Amma · 64)</h2>
-  <p>Zero navigation. One job per screen, large high-contrast text, soft surfaces instead of heavy outlines, the real medicine strip instead of names, voice on every card, and one tap to confirm.</p>
+  <h2>Parent app · zero typing</h2>
+  <p>For a parent with low vision. Every action is a swipe, a tap, or her voice. Nothing is ever typed. Swiping to confirm a dose prevents accidental taps.</p>
   <div class="row">
-    <figure><figcaption><span>06 · Parent Home (Low Vision)</span><a href="screens/05-parent-home.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/05-parent-home.html" title="Parent · Home (Low Vision)"></iframe></figure>
-    <figure><figcaption><span>07 · Full-Screen Reminder (Low Vision)</span><a href="screens/06-parent-reminder.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/06-parent-reminder.html" title="Parent · Full-screen reminder (Low Vision)"></iframe></figure>
+    <figure><figcaption><span>06 · Parent · Home (swipe to confirm)</span><a href="screens/05-parent-home.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/05-parent-home.html" title="06 · Parent · Home (swipe to confirm)" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>07 · Parent · Full-screen reminder</span><a href="screens/06-parent-reminder.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/06-parent-reminder.html" title="07 · Parent · Full-screen reminder" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>08 · Parent · Voice chat</span><a href="screens/21-parent-voice-chat.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/21-parent-voice-chat.html" title="08 · Parent · Voice chat" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>09 · Parent · Share summary with a new doctor</span><a href="screens/22-parent-share-doctor.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/22-parent-share-doctor.html" title="09 · Parent · Share summary with a new doctor" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>10 · Parent · Emergency QR</span><a href="screens/23-parent-emergency.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/23-parent-emergency.html" title="10 · Parent · Emergency QR" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>11 · What the paramedic / doctor sees after scanning</span><a href="screens/24-emergency-summary.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/24-emergency-summary.html" title="11 · What the paramedic / doctor sees after scanning" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>12 · Lock-screen medical ID + QR</span><a href="screens/17-emergency-card.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/17-emergency-card.html" title="12 · Lock-screen medical ID + QR" loading="lazy"></iframe></figure>
   </div>
 </div>
 
 <div class="section">
   <h2>1 · Closed-loop safety</h2>
-  <p>Every new prescription is compared with Amma's current list and checked for allergies and duplicate brands before anything reaches her phone. Once a dose is taken, that slot is locked so she can't take it twice.</p>
+  <p>Every new prescription is compared with the current list and checked for allergies and duplicate brands before anything reaches the parent's phone. Once a dose is taken, that slot is locked.</p>
   <div class="row">
-    <figure><figcaption><span>08 · Prescription changes (Stopped / Dose / Added)</span><a href="screens/08-prescription-diff.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/08-prescription-diff.html" title="Prescription changes" loading="lazy"></iframe></figure>
-    <figure><figcaption><span>09 · Allergy &amp; duplicate check</span><a href="screens/09-safety-check.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/09-safety-check.html" title="Safety check" loading="lazy"></iframe></figure>
-    <figure><figcaption><span>10 · Amma · Double-dose lockout</span><a href="screens/10-parent-already-taken.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/10-parent-already-taken.html" title="Already taken" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>13 · Prescription changes</span><a href="screens/08-prescription-diff.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/08-prescription-diff.html" title="13 · Prescription changes" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>14 · Allergy &amp; duplicate check</span><a href="screens/09-safety-check.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/09-safety-check.html" title="14 · Allergy &amp; duplicate check" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>15 · Parent · Double-dose lockout</span><a href="screens/10-parent-already-taken.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/10-parent-already-taken.html" title="15 · Parent · Double-dose lockout" loading="lazy"></iframe></figure>
   </div>
 </div>
 
 <div class="section">
   <h2>2 · Family escalation &amp; shared activity</h2>
-  <p>A missed dose climbs a ladder: voice → full-screen → Priya → Arjun → neighbour, skipping whoever is busy. Everyone sees who did what, so nothing is done twice or missed.</p>
+  <p>A missed dose climbs a ladder: voice → full-screen → Priya → Arjun → neighbour, skipping whoever is busy. Everyone sees who did what.</p>
   <div class="row">
-    <figure><figcaption><span>11 · Missed-dose escalation ladder</span><a href="screens/11-escalation.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/11-escalation.html" title="Escalation" loading="lazy"></iframe></figure>
-    <figure><figcaption><span>12 · Family activity feed</span><a href="screens/12-family-activity.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/12-family-activity.html" title="Family activity" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>16 · Missed-dose escalation ladder</span><a href="screens/11-escalation.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/11-escalation.html" title="16 · Missed-dose escalation ladder" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>17 · Family activity feed</span><a href="screens/12-family-activity.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/12-family-activity.html" title="17 · Family activity feed" loading="lazy"></iframe></figure>
   </div>
 </div>
 
 <div class="section">
-  <h2>3 · Zero-typing capture for Amma</h2>
-  <p>Amma never types. She talks, points the camera, or taps one button. Priya photographs the real tablets, and meal-based reminders can move when lunch runs late.</p>
+  <h2>3 · Zero-typing capture</h2>
+  <p>The parent talks, points the camera, or taps. The caregiver photographs the real tablets, and meal-based reminders can move when lunch runs late.</p>
   <div class="row">
-    <figure><figcaption><span>13 · Amma · Voice note to Priya</span><a href="screens/13-parent-voice-note.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/13-parent-voice-note.html" title="Voice note" loading="lazy"></iframe></figure>
-    <figure><figcaption><span>14 · Amma · Snap the BP meter</span><a href="screens/14-parent-snap-bp.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/14-parent-snap-bp.html" title="Snap BP" loading="lazy"></iframe></figure>
-    <figure><figcaption><span>15 · Amma · Real pills, ½ tablet, eating late</span><a href="screens/15-parent-real-pills.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/15-parent-real-pills.html" title="Real pills" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>18 · Parent · Voice note to Priya</span><a href="screens/13-parent-voice-note.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/13-parent-voice-note.html" title="18 · Parent · Voice note to Priya" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>19 · Parent · Snap the BP meter</span><a href="screens/14-parent-snap-bp.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/14-parent-snap-bp.html" title="19 · Parent · Snap the BP meter" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>20 · Parent · Real pills, ½ tablet, eating late</span><a href="screens/15-parent-real-pills.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/15-parent-real-pills.html" title="20 · Parent · Real pills, ½ tablet, eating late" loading="lazy"></iframe></figure>
   </div>
 </div>
 
 <div class="section">
-  <h2>4 · Health story &amp; emergency card</h2>
-  <p>Lab trends shown next to medicine changes and missed doses, so a doctor gets the context in 10 seconds. A medical ID card is readable from the lock screen.</p>
+  <h2>4 · Health story</h2>
+  <p>Lab trends next to medicine changes. Only what went wrong is coloured, so missed doses stand out instantly.</p>
   <div class="row">
-    <figure><figcaption><span>16 · Health story timeline</span><a href="screens/16-health-story.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/16-health-story.html" title="Health story" loading="lazy"></iframe></figure>
-    <figure><figcaption><span>17 · Lock-screen medical ID</span><a href="screens/17-emergency-card.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/17-emergency-card.html" title="Emergency card" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>21 · Health story timeline</span><a href="screens/16-health-story.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/16-health-story.html" title="21 · Health story timeline" loading="lazy"></iframe></figure>
   </div>
 </div>
 
 <div class="section">
-  <h2>5 · Display tuned to Amma's eyes</h2>
-  <p>Priya picks a preset for Amma's eye condition and adjusts text size, voice speed and language from her own phone. Amma never opens Settings.</p>
+  <h2>5 · Display tuned to the parent's eyes</h2>
+  <p>The caregiver picks a preset for the eye condition and tunes text size, voice speed and language remotely. The parent never opens Settings.</p>
   <div class="row">
-    <figure><figcaption><span>18 · Priya sets Amma's display</span><a href="screens/18-remote-display.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/18-remote-display.html" title="Remote display" loading="lazy"></iframe></figure>
-    <figure><figcaption><span>19 · Amma · Low-glare preset (cataracts)</span><a href="screens/19-parent-low-glare.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/19-parent-low-glare.html" title="Low glare" loading="lazy"></iframe></figure>
-    <figure><figcaption><span>20 · Amma · Big &amp; wide preset (macular)</span><a href="screens/20-parent-macular.html" target="_blank">Open ↗</a></figcaption>
-      <iframe src="screens/20-parent-macular.html" title="Macular" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>22 · Caregiver sets the parent's display</span><a href="screens/18-remote-display.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/18-remote-display.html" title="22 · Caregiver sets the parent's display" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>23 · Parent · Low-glare preset (cataracts)</span><a href="screens/19-parent-low-glare.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/19-parent-low-glare.html" title="23 · Parent · Low-glare preset (cataracts)" loading="lazy"></iframe></figure>
+    <figure><figcaption><span>24 · Parent · Big &amp; wide preset (macular)</span><a href="screens/20-parent-macular.html" target="_blank">Open ↗</a></figcaption>
+      <iframe src="screens/20-parent-macular.html" title="24 · Parent · Big &amp; wide preset (macular)" loading="lazy"></iframe></figure>
   </div>
 </div>
+
 </body></html>

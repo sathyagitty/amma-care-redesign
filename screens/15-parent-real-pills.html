@@ -12,7 +12,8 @@
   .oblong.half{width:22px;border-radius:10px 2px 2px 10px}
   .caps{width:42px;height:18px;border-radius:9px;background:linear-gradient(90deg,#E9799A 0 50%,#FFE0E8 50%);box-shadow:0 2px 3px rgba(0,0,0,.25);transform:rotate(-20deg)}
   .count{position:absolute;right:-6px;top:-6px;min-width:28px;height:28px;border-radius:14px;background:#111215;color:#fff;font-size:15px;font-weight:800;display:grid;place-items:center;padding:0 6px}
-</style></head>
+</style>
+<script src="../swipe.js"></script></head>
 <body class="screen">
 <div class="phone lv-phone" style="background:linear-gradient(180deg,#FFFAF4 0%,#FFEBD3 100%)">
   <div class="status"><span>1:00</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
@@ -31,12 +32,11 @@
     <p class="note" style="margin:10px 4px 0;font-size:13px;color:#4B505A">Photos taken by Priya of the actual tablets.</p>
   </main>
   <div class="bottom" id="actions" style="padding:12px 20px 24px;display:flex;flex-direction:column;gap:12px">
-    <button type="button" class="lv-btn-primary" style="min-height:72px">
-      <svg viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg>I took all 3</button>
+    <div><div class="swipe" id="swipe" data-label="I took all 3" data-done="All 3 taken"></div><p class="swipe-hint" aria-live="polite" style="margin-top:4px;min-height:0"></p></div>
     <button type="button" class="lv-btn-secondary" onclick="late()">
       <svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Eating late · 30 min</button>
   </div>
   <div class="toast" id="toast" role="status" style="bottom:170px;font-size:15px"><span>Moved to 1:30 PM. Dinner tablets stay at 8:30.</span></div>
 </div>
-<script>function late(){document.getElementById('toast').classList.add('show');setTimeout(()=>document.getElementById('toast').classList.remove('show'),3500)}</script>
+<script>initSwipe(document.getElementById('swipe'));function late(){document.getElementById('toast').classList.add('show');setTimeout(()=>document.getElementById('toast').classList.remove('show'),3500)}</script>
 </body></html>

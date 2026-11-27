@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Parent · Voice chat</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+  .chat{display:flex;flex-direction:column;gap:12px}
+  .msg{max-width:86%;padding:14px 16px;border-radius:24px;font-size:19px;font-weight:600;line-height:1.35}
+  .me{align-self:flex-end;background:#FFDDB8;border-bottom-right-radius:8px}
+  .bot{align-self:flex-start;background:#fff;border-bottom-left-radius:8px;box-shadow:0 1px 2px rgba(20,21,24,.05),0 8px 20px rgba(60,40,20,.06);display:flex;gap:10px;align-items:flex-start}
+  .bot .replay{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--fill);display:grid;place-items:center;color:var(--ink)}
+  .bot .replay svg{width:18px;height:18px}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px}
+  .chips button{min-height:52px;border-radius:18px;border:2px solid #E2DCD2;background:#fff;font:700 16px var(--font);color:var(--ink)}
+  .mic{width:96px;height:96px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;margin:0 auto;position:relative;box-shadow:0 12px 28px rgba(20,21,24,.25)}
+  .mic svg{width:40px;height:40px}
+  .mic.on{background:var(--warn)}
+  @media (prefers-reduced-motion:no-preference){
+    @keyframes ring{0%{box-shadow:0 0 0 0 rgba(232,118,30,.45)}100%{box-shadow:0 0 0 26px rgba(232,118,30,0)}}
+    .mic.on{animation:ring 1.2s ease-out infinite}
+  }
+</style></head>
+<body class="screen">
+<div class="phone lv-phone">
+  <div class="status"><span>1:05</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+  <div class="navbar" style="padding:0 20px">
+    <a href="05-parent-home.html" class="icon-btn" aria-label="Back to home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <div class="t" style="font-size:19px;font-weight:800">Talk to me</div><div style="width:42px"></div>
+  </div>
+
+  <main class="scroll" id="scroll" style="padding:16px 20px 12px">
+    <div class="chat" id="chat" aria-live="polite">
+      <div class="msg me">Did I take my BP tablet?</div>
+      <div class="msg bot"><span style="flex:1">Yes, Amma. You took it at 1:01 PM. Don't take another one today.</span>
+        <button class="replay" aria-label="Hear again" onclick="say(this.previousElementSibling.textContent)"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg></button></div>
+    </div>
+  </main>
+
+  <div class="chips" aria-label="Quick questions">
+    <button onclick="ask('Did I take my tablet?')">Did I take it?</button>
+    <button onclick="ask('Call Priya')">Call Priya</button>
+    <button onclick="ask('Tell Priya I feel dizzy')">Tell Priya…</button>
+    <button onclick="ask('What medicines today?')">Today's medicines</button>
+  </div>
+  <div style="padding:16px 20px 22px;text-align:center">
+    <button class="mic" id="mic" onclick="listen()" aria-label="Tap and speak">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </button>
+    <p class="lv-label" id="micHint" style="margin-top:10px;font-size:16px">Tap and speak</p>
+  </div>
+</div>
+<script>
+  const chat=document.getElementById('chat'), scroll=document.getElementById('scroll'), mic=document.getElementById('mic'), hint=document.getElementById('micHint');
+  function say(t){ if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSynthesis.speak(u)} }
+  function answer(q){
+    q=q.toLowerCase();
+    if(/took|take|taken|tablet|pill/.test(q) && /did|have|already/.test(q)) return 'Yes, Amma. Your after-lunch BP tablet was taken at 1:01 PM. Next is after dinner, 8:30 PM.';
+    if(/i took|i have taken|done/.test(q)) return 'Okay Amma. I have marked it as taken and told Priya.';
+    if(/call/.test(q)) return 'Calling Priya now.';
+    if(/tell|message|dizzy|pain|unwell|finished/.test(q)) return 'I sent this to Priya: "'+q.replace(/^tell priya( that)?/,'').trim()+'". She will call you soon.';
+    if(/medicine|today|tablets/.test(q)) return 'Today you have 4. Before tea and after breakfast are done. After lunch is done. After dinner, 1 sugar tablet at 8:30 PM.';
+    if(/emergency|help|ambulance/.test(q)) return 'Opening emergency. Priya and Arjun are being told.';
+    return 'Sorry Amma, I did not understand. You can tap one of the buttons below.';
+  }
+  function add(cls,text){
+    const d=document.createElement('div'); d.className='msg '+cls;
+    if(cls==='bot'){ d.innerHTML='<span style="flex:1"></span><button class="replay" aria-label="Hear again"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg></button>';
+      d.firstChild.textContent=text; d.lastChild.onclick=()=>say(text); } else d.textContent=text;
+    chat.appendChild(d); scroll.scrollTop=scroll.scrollHeight;
+  }
+  function ask(q){ add('me',q); const a=answer(q); setTimeout(()=>{add('bot',a);say(a); if(/emergency/i.test(q))setTimeout(()=>location.href='23-parent-emergency.html',1800)},500); }
+  function listen(){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    mic.classList.add('on'); hint.textContent='Listening…';
+    if(!SR){ setTimeout(()=>{mic.classList.remove('on');hint.textContent='Tap and speak';ask('Tell Priya the BP tablets are finished')},1600); return; }
+    const r=new SR(); r.lang='en-IN'; r.interimResults=false;
+    r.onresult=e=>ask(e.results[0][0].transcript);
+    r.onend=()=>{mic.classList.remove('on');hint.textContent='Tap and speak'};
+    r.onerror=()=>{mic.classList.remove('on');hint.textContent='Tap and speak'};
+    r.start();
+  }
+</script>
+</body></html>
