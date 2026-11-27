@@ -3,13 +3,18 @@
   --bg:#F6F4F1; --card:#FFFFFF; --glass:rgba(255,255,255,.78);
   --ink:#141518; --ink-2:#4B505A; --ink-3:#6B707B;
   --line:#E6E2DC; --fill:#EFECE6;
-  --ok:#2BA36A; --ok-ink:#12683E; --ok-soft:#E4F5EB;
+  /* status colours tuned to the warm palette (OKLCH, constant hue; see Mobbin refs Alma / Noom / BitePal)
+     success = sage-olive h138, danger = terracotta h30 (>=20deg from the orange accent h51) */
+  --ok:#629650; --ok-ink:#3F6730; --ok-ink-strong:#315225; --ok-soft:#EDF6E4; --ok-line:#CEE0BE;
   --warn:#E8761E; --warn-ink:#9A4204; --warn-soft:#FFEEDF;
-  --bad:#D93838; --bad-ink:#A31919; --bad-soft:#FDEAEA;
+  --bad:#C55243; --bad-ink:#983529; --bad-ink-strong:#7F2A1F; --bad-soft:#FDEDEA; --bad-line:#FACBC2;
+  --warn-line:#F6D5B4;
+  --ok-glare:#AED9A0; --ok-glare-soft:#24331F; --bad-glare:#FAB8AC;
   --sunset:linear-gradient(150deg,#FFD9B8 0%,#FFB067 38%,#FF8A3D 70%,#FFC94A 120%);
   --sunset-soft:linear-gradient(160deg,#FFF2E6 0%,#FFE4C8 60%,#FFF5D8 100%);
-  --vital:linear-gradient(180deg,#EBF7D6 0%,#9EE2B0 48%,#2A8F58 100%);
-  --vital-soft:linear-gradient(160deg,#F1FAEC 0%,#DDF3DF 100%);
+  --vital:linear-gradient(180deg,#F8F0DA 0%,#C6DEAA 52%,#80AE67 100%); --vital-ink:#223E18;
+  --vital-bar:linear-gradient(180deg,#BED8A5,#629650);
+  --vital-soft:linear-gradient(160deg,#F4F7E9 0%,#E0EDD1 100%);
   --shadow:0 1px 2px rgba(20,21,24,.05),0 8px 24px rgba(20,21,24,.06);
   --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   --dot:"Doto","Inter",monospace;
@@ -56,7 +61,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .card{background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--shadow)}
 .glass{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.75)}
 .sunset{background:var(--sunset);color:#2A1607}
-.vital{background:var(--vital);color:#0E2A18}
+.vital{background:var(--vital);color:var(--vital-ink)}
 
 /* controls */
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:999px;font:600 15px var(--font);border:0;width:100%;transition:transform .12s ease,opacity .15s ease,background .15s ease}
@@ -133,7 +138,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .lv-pill-shape::after{content:"";width:58%;height:2px;background:#B9B3A9;border-radius:2px}
 .lv-done{display:flex;align-items:center;gap:14px;min-height:56px}
 .lv-done+.lv-done{border-top:1px solid #EEEAE4}
-.lv-check{width:36px;height:36px;border-radius:50%;background:#E4F5EB;color:#12683E;display:grid;place-items:center;flex:none}
+.lv-check{width:36px;height:36px;border-radius:50%;background:var(--ok-soft);color:var(--ok-ink);display:grid;place-items:center;flex:none}
 .lv-check svg{width:18px;height:18px;stroke-width:3}
 
 /* High-contrast variant (set by caregiver in Settings → Amma's display) */
@@ -145,7 +150,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 
 /* ---------- Feature screens (08–20) ---------- */
 .avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
-.av-p{background:#FFE2C8;color:#7A3A0A}.av-a{background:#DCE8FF;color:#1E3F8A}.av-l{background:#EADFFB;color:#5A2E8F}.av-k{background:#E4F5EB;color:#12683E}
+.av-p{background:#FFE2C8;color:#7A3A0A}.av-a{background:#DCE8FF;color:#1E3F8A}.av-l{background:#EADFFB;color:#5A2E8F}.av-k{background:var(--ok-soft);color:var(--ok-ink)}
 .sub-t{font-size:12px;font-weight:500;color:var(--ink-3)}
 .navbar .t .sub-t{display:block;margin-top:1px}
 .section-label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:20px 4px 8px;display:flex;align-items:center;gap:6px}
@@ -168,7 +173,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .tl-dot.done{background:var(--ok);border-color:var(--ok);color:#fff}
 .tl-dot.live{background:var(--warn);border-color:var(--warn);box-shadow:0 0 0 5px var(--warn-soft)}
 .tl-dot.lab{background:#fff;border-color:var(--ink)}
-.tl-dot.med{background:#DCE8FF;border-color:#5B7FD6}
+.tl-dot.med{background:var(--fill);border-color:var(--ink-2)}
 .tl-dot.miss{background:var(--bad-soft);border-color:var(--bad)}
 /* switch */
 .switch{width:44px;height:26px;border-radius:999px;background:#D6D2CA;position:relative;border:0;flex:none;transition:background .15s}
@@ -187,8 +192,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .glare .lv-btn-primary{background:#FFB547;color:#1A1816}
 .glare .lv-btn-secondary,.glare .lv-btn-audio{background:#24211E !important;color:#FFD9A0;border-color:#8A7558 !important}
 .glare .lv-done+.lv-done{border-color:#3A342E}
-.glare .lv-check{background:#23382B;color:#8FE0AE}
-.glare [style*="#12683E"]{color:#8FE0AE !important}
-.glare [style*="#2BA36A"]{background:#8FE0AE !important}
+.glare .lv-check{background:var(--ok-glare-soft);color:var(--ok-glare)}
+.glare [style*="--ok-ink"]{color:var(--ok-glare) !important}
+.glare [style*="var(--ok)"]{background:var(--ok-glare) !important}
 .glare .lv-pill-tray{background:linear-gradient(140deg,#4A443E,#2F2B27);box-shadow:none}
 .glare .lv-pill-shape{background:radial-gradient(circle at 35% 30%,#E9DFCF,#BDB2A2)}

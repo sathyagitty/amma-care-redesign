@@ -85,7 +85,7 @@
   const bars=[['M',1],['T',1],['W',.66],['T',1],['F',1],['S',1],['S',.5,1]];
   document.getElementById('weekBars').innerHTML=bars.map(([d,v,t])=>
     `<div><div style="height:48px;border-radius:11px;background:var(--fill);position:relative;overflow:hidden">
-      <div style="position:absolute;left:0;right:0;bottom:0;height:${v*100}%;border-radius:11px;background:${t?'linear-gradient(180deg,#FFC067,#FF8A3D)':v<1?'linear-gradient(180deg,#FFD9A8,#F5B26B)':'linear-gradient(180deg,#9BE0B3,#3FB672)'}"></div></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:${v*100}%;border-radius:11px;background:${t?'linear-gradient(180deg,#FFC067,#FF8A3D)':v<1?'linear-gradient(180deg,#FFD9A8,#F5B26B)':'var(--vital-bar)'}"></div></div>
       <div class="xs ${t?'bb':'faint'}" style="margin-top:5px">${d}</div></div>`
   ).join('');
 
@@ -101,7 +101,7 @@
     const card=document.getElementById('alertCard');
     card.className='vital';
     document.getElementById('alertChip').textContent='✓ Confirmed · 1:31 PM';
-    document.getElementById('alertChip').style.color='#12683E';
+    document.getElementById('alertChip').style.color='var(--ok-ink)';
     document.getElementById('alertTitle').innerHTML='Amma is on track<br>for this afternoon';
     document.getElementById('alertSub').textContent='Marked After-lunch BP tablet as taken. Next dose at 8:30 PM.';
     document.getElementById('alertBtns').innerHTML='<button class="btn sm light" onclick="undoDose()">Undo</button>';

@@ -46,12 +46,12 @@
   }
   const $=id=>document.getElementById(id);
   function confirmMed(){
-    $('remTime').textContent='Taken at 1:01 PM'; $('remTime').style.color='#12683E';
+    $('remTime').textContent='Taken at 1:01 PM'; $('remTime').style.color='var(--ok-ink)';
     $('remHeading').innerHTML='Well done,<br>Amma';
     $('pillLabel').textContent='Priya has been told';
     $('pillSub').textContent='Next: after dinner, 8:30 PM';
     $('hearBtn').style.visibility='hidden';
-    $('pillTray').outerHTML='<div style="width:112px;height:112px;border-radius:50%;background:#2BA36A;color:#fff;display:grid;place-items:center;position:relative"><svg viewBox="0 0 24 24" style="width:56px;height:56px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg></div>';
+    $('pillTray').outerHTML='<div style="width:112px;height:112px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;position:relative"><svg viewBox="0 0 24 24" style="width:56px;height:56px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg></div>';
     $('remActions').innerHTML=
       '<a href="05-parent-home.html" class="lv-btn-primary">Done</a>'+
       '<button type="button" class="lv-btn-secondary" onclick="location.reload()">Undo — I didn’t take it</button>';
