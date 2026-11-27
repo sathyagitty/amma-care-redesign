@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Caregiver · Safety check</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/></head>
+<body class="screen">
+<div class="phone">
+  <div class="status"><span>9:41</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+  <div class="scroll">
+    <div class="navbar">
+      <a href="07-upload-report.html" class="icon-btn" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <div class="t">Safety check<span class="sub-t">Dr. Menon (Ortho) · 3 medicines</span></div>
+      <div style="width:42px"></div>
+    </div>
+
+    <div class="title" style="font-size:24px;margin:18px 2px 0">2 problems found</div>
+    <div class="sm muted" style="margin:4px 2px 0">Checked against Amma's allergies and her other doctors' medicines.</div>
+
+    <!-- allergy -->
+    <div class="card" style="margin-top:16px;border:1px solid #F3C2C2">
+      <div class="hstack" style="align-items:flex-start;gap:12px">
+        <span style="width:36px;height:36px;border-radius:12px;background:var(--bad-soft);color:var(--bad-ink);display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 18h.01"/></svg></span>
+        <div style="flex:1">
+          <div class="xs bb" style="color:var(--bad-ink)">ALLERGY</div>
+          <div class="md b" style="margin-top:2px">Septran DS contains a sulfa drug</div>
+          <div class="sm muted" style="margin-top:4px;line-height:1.4">Its ingredient sulfamethoxazole is a sulfa drug. Amma is allergic to sulfa drugs.</div>
+        </div>
+      </div>
+      <div class="hstack" style="gap:8px;margin-top:14px">
+        <button class="btn sm dark">Call Dr. Menon</button>
+        <button class="btn sm light">Don't add</button>
+      </div>
+    </div>
+
+    <!-- duplicate -->
+    <div class="card" style="margin-top:12px;border:1px solid #F6D5B4">
+      <div class="hstack" style="align-items:flex-start;gap:12px">
+        <span style="width:36px;height:36px;border-radius:12px;background:var(--warn-soft);color:var(--warn-ink);display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span>
+        <div style="flex:1">
+          <div class="xs bb" style="color:var(--warn-ink)">SAME MEDICINE TWICE</div>
+          <div class="md b" style="margin-top:2px">Amlong 5 mg = Amlopres 5 mg</div>
+          <div class="sm muted" style="margin-top:4px;line-height:1.4">Both are amlodipine. Amma already takes Amlopres from her heart doctor. Taking both doubles the dose.</div>
+        </div>
+      </div>
+      <div class="hstack" style="gap:8px;margin-top:14px">
+        <button class="btn sm dark">Keep Amlopres</button>
+        <button class="btn sm light">Ask doctor</button>
+      </div>
+    </div>
+
+    <div class="hstack" style="margin-top:12px;padding:0 4px;gap:10px">
+      <span class="tick ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+      <div class="sm"><b>Pantocid 40 mg</b> <span class="muted">· no problems</span></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <button class="btn dark">Add 1 safe medicine</button>
+    <div class="note" style="text-align:center;margin-top:8px">This check helps, but always confirm with a doctor.</div>
+  </div>
+</div>
+</body></html>

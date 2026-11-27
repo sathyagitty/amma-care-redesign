@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Parent · Snap BP meter</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+  .vf{position:relative;border-radius:28px;overflow:hidden;height:300px;background:radial-gradient(90% 70% at 50% 45%,#5B5550 0%,#2A2724 100%)}
+  .meter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg);width:170px;height:210px;border-radius:26px;background:linear-gradient(160deg,#F4F2EE,#D9D5CF);box-shadow:0 18px 30px rgba(0,0,0,.45);padding:16px}
+  .lcd{background:#C9D3BE;border-radius:12px;padding:10px 12px;font-family:"Courier New",monospace;color:#22301C;text-align:right;box-shadow:inset 0 2px 6px rgba(0,0,0,.2)}
+  .lcd .big{font-size:38px;font-weight:700;line-height:1}
+  .lcd .s{font-size:10px;font-weight:700;text-align:left;margin-top:2px}
+  .corner{position:absolute;width:34px;height:34px;border:4px solid #FFB547}
+  .c1{left:62px;top:38px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}.c2{right:62px;top:38px;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
+  .c3{left:62px;bottom:38px;border-right:0;border-top:0;border-radius:0 0 0 12px}.c4{right:62px;bottom:38px;border-left:0;border-top:0;border-radius:0 0 12px 0}
+</style></head>
+<body class="screen">
+<div class="phone lv-phone">
+  <div class="status"><span>8:05</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+  <main class="scroll" style="padding:8px 20px 0">
+    <h1 class="lv-h1">Check your BP</h1>
+    <p class="lv-body" style="margin-top:4px;font-size:17px">Point the phone at the machine</p>
+
+    <div class="vf" style="margin-top:16px" aria-hidden="true">
+      <div class="meter">
+        <div class="lcd"><div class="s">SYS</div><div class="big">134</div><div class="s">DIA</div><div class="big">82</div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:12px;font:700 11px Inter;color:#6B6660"><span>PULSE 76</span><span style="width:26px;height:26px;border-radius:50%;background:#3C6BD6;display:block"></span></div>
+      </div>
+      <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+    </div>
+
+    <div class="lv-card" style="margin-top:14px;display:flex;align-items:center;gap:12px;padding:16px 16px 16px 20px">
+      <div style="flex:1">
+        <p class="lv-label" style="color:#12683E">✓ I read</p>
+        <p style="font-size:30px;font-weight:800;letter-spacing:-.02em" class="tnum">134 / 82</p>
+        <p class="lv-body" style="font-size:16px">Pulse 76</p>
+      </div>
+      <button type="button" class="lv-btn-audio" aria-label="Hear the reading" onclick="'speechSynthesis' in window&&speechSynthesis.speak(new SpeechSynthesisUtterance('B P 134 over 82. Pulse 76.'))">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+    </div>
+  </main>
+  <div class="bottom" id="actions" style="padding:12px 20px 24px;display:flex;flex-direction:column;gap:12px">
+    <button type="button" class="lv-btn-primary" onclick="document.getElementById('actions').innerHTML='<a href=&quot;05-parent-home.html&quot; class=&quot;lv-btn-primary&quot;>Saved · Done</a>'">Yes, save it</button>
+    <button type="button" class="lv-btn-secondary">Take again</button>
+  </div>
+</div>
+</body></html>

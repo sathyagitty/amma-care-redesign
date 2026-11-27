@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Parent · Voice note to Priya</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+  @keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.45);opacity:0}}
+  .ring{position:absolute;inset:0;border-radius:50%;background:#E8761E}
+  @media (prefers-reduced-motion:no-preference){.ring{animation:pulse 1.6s ease-out infinite}.ring.r2{animation-delay:.8s}}
+  .rec.stopped .ring{display:none}
+</style></head>
+<body class="screen">
+<div class="phone lv-phone">
+  <div class="status"><span>1:42</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+  <main class="scroll" style="padding:16px 20px 0;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <p class="lv-label" id="state" style="color:#7A3A0A;font-size:17px">Recording · <span class="tnum" id="tm">0:06</span></p>
+    <h1 class="lv-h1" style="margin-top:6px">Message for Priya</h1>
+
+    <button type="button" class="rec" id="rec" onclick="stop()" aria-label="Stop recording"
+      style="margin-top:36px;position:relative;width:148px;height:148px;border:0;background:none;padding:0">
+      <span class="ring"></span><span class="ring r2"></span>
+      <span style="position:absolute;inset:0;border-radius:50%;background:#E8761E;display:grid;place-items:center;color:#fff;box-shadow:0 14px 30px rgba(232,118,30,.35)">
+        <svg id="ic" viewBox="0 0 24 24" style="width:56px;height:56px"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </span>
+    </button>
+    <p class="lv-body" style="margin-top:16px;font-size:16px" id="hint">Tap to stop</p>
+
+    <div class="lv-card" style="margin-top:24px;width:100%;text-align:left">
+      <p class="lv-label" style="font-size:14px">Priya will also see these words</p>
+      <p style="font-size:22px;font-weight:700;line-height:1.35;margin-top:6px">“Felt a little dizzy after lunch<span id="caret" style="color:#E8761E">…</span>”</p>
+    </div>
+  </main>
+  <div class="bottom" id="actions" style="padding:12px 20px 24px;display:flex;flex-direction:column;gap:12px">
+    <button type="button" class="lv-btn-primary" onclick="sendIt()">Send to Priya</button>
+    <button type="button" class="lv-btn-secondary" onclick="location.reload()">Start again</button>
+  </div>
+</div>
+<script>
+  let s=6,on=true;const t=setInterval(()=>{if(on){s++;document.getElementById('tm').textContent='0:'+String(s).padStart(2,'0')}},1000);
+  function stop(){on=false;document.getElementById('rec').classList.add('stopped');document.getElementById('state').textContent='Recorded · 0:'+String(s).padStart(2,'0');document.getElementById('hint').textContent='Ready to send';document.getElementById('caret').textContent='.'}
+  function sendIt(){stop();document.querySelector('h1').textContent='Sent to Priya';document.getElementById('hint').textContent='She will see it now';
+    document.getElementById('actions').innerHTML='<a href="05-parent-home.html" class="lv-btn-primary">Done</a>'}
+</script>
+</body></html>

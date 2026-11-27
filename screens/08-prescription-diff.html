@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Caregiver · Prescription changes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/></head>
+<body class="screen">
+<div class="phone">
+  <div class="status"><span>9:41</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+  <div class="scroll">
+    <div class="navbar">
+      <a href="07-upload-report.html" class="icon-btn" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <div class="t">Review changes<span class="sub-t">Dr. Rao · visit on 28 Nov</span></div>
+      <div style="width:42px"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px;padding:14px 16px">
+      <div class="md b">3 changes to Amma's medicines</div>
+      <div class="sm muted" style="margin-top:2px">Compared with her current list. Nothing reaches her phone until you send.</div>
+    </div>
+
+    <div class="section-label" style="color:var(--bad-ink)"><i style="background:var(--bad)"></i>Stopped</div>
+    <div class="list">
+      <div class="diff">
+        <span class="rail" style="background:var(--bad)"></span>
+        <div style="flex:1"><div class="md b strike">Glimepiride 1 mg</div><div class="xs muted" style="margin-top:2px">Was before breakfast · Reminder will be removed</div></div>
+        <button class="check on" aria-label="Apply" onclick="t(this)"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>
+      </div>
+    </div>
+
+    <div class="section-label" style="color:var(--warn-ink)"><i style="background:var(--warn)"></i>Dose changed</div>
+    <div class="list">
+      <div class="diff">
+        <span class="rail" style="background:var(--warn)"></span>
+        <div style="flex:1"><div class="md b">Metformin</div>
+          <div class="sm" style="margin-top:4px"><span class="strike">500 mg</span> → <b>1000 mg</b> · after dinner</div></div>
+        <button class="check on" aria-label="Apply" onclick="t(this)"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>
+      </div>
+    </div>
+
+    <div class="section-label" style="color:var(--ok-ink)"><i style="background:var(--ok)"></i>Added</div>
+    <div class="list">
+      <div class="diff">
+        <span class="rail" style="background:var(--ok)"></span>
+        <div style="flex:1"><div class="md b">Atorvastatin 10 mg</div><div class="xs muted" style="margin-top:2px">1 tablet at night · for cholesterol</div></div>
+        <button class="check on" aria-label="Apply" onclick="t(this)"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>
+      </div>
+    </div>
+
+    <div class="section-label" style="color:var(--ink-3)"><i style="background:#C9C4BC"></i>Unchanged · 2</div>
+    <div class="sm muted" style="padding:0 4px">Amlodipine 5 mg · Vitamin D3</div>
+  </div>
+  <div class="bottom">
+    <button class="btn dark" id="send" onclick="send()">Send 3 changes to Amma's phone</button>
+  </div>
+  <div class="toast" id="toast" role="status"><span id="toastMsg"></span></div>
+</div>
+<script>
+  function t(b){b.classList.toggle('on');b.innerHTML=b.classList.contains('on')?'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>':'';
+    const n=document.querySelectorAll('.check.on').length;document.getElementById('send').textContent=n?`Send ${n} change${n>1?'s':''} to Amma's phone`:'Nothing to send';}
+  function send(){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent='Sent. Amma will hear what changed at her next reminder.';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+</script>
+</body></html>

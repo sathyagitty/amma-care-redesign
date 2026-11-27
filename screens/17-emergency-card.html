@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Lock screen · Emergency medical card</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+  .row-k{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+  .row-v{font-size:15px;font-weight:600;margin-top:2px;line-height:1.35}
+  .blk{padding:12px 0;border-bottom:1px solid var(--line)}
+  .blk:last-child{border-bottom:0}
+</style></head>
+<body class="screen">
+<div class="phone" style="background:linear-gradient(180deg,#FFE3C6 0%,#F6D5C8 40%,#DCD6EA 100%)">
+  <div class="status"><span></span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+  <div class="scroll" style="padding:0 16px">
+    <div style="text-align:center;color:#2A1607">
+      <div class="xs b" style="opacity:.7">Thursday, 28 November</div>
+      <div style="font-size:64px;font-weight:300;letter-spacing:-.04em;line-height:1.05">9:41</div>
+    </div>
+
+    <div style="margin-top:14px;background:rgba(255,255,255,.92);border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(60,40,20,.18)">
+      <div style="background:#D93838;color:#fff;padding:12px 18px;display:flex;align-items:center;gap:8px">
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke-width:2.6"><path d="M12 4v16M4 12h16"/></svg>
+        <span class="sm bb" style="flex:1">Medical ID</span><span class="xs b" style="opacity:.85">No unlock needed</span>
+      </div>
+      <div style="padding:6px 18px 10px">
+        <div class="blk"><div class="between"><div><div style="font-size:20px;font-weight:800">Kamala S.</div><div class="sm muted">64 · Female · Blood group B+</div></div></div></div>
+        <div class="blk"><div class="row-k" style="color:var(--bad-ink)">Allergy</div><div class="row-v" style="color:var(--bad-ink);font-weight:800">Sulfa drugs</div></div>
+        <div class="blk"><div class="row-k">Conditions</div><div class="row-v">Type 2 diabetes · High BP</div></div>
+        <div class="blk"><div class="row-k">Medicines</div><div class="row-v">Metformin 1000 mg · Amlodipine 5 mg · Atorvastatin 10 mg · Vitamin D3</div></div>
+        <div class="blk"><div class="row-k">Emergency contacts</div>
+          <div class="hstack" style="margin-top:8px;gap:8px">
+            <a class="btn sm dark" style="text-decoration:none;flex:1"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Priya · daughter</a>
+            <a class="btn sm light" style="text-decoration:none;flex:1">Arjun · son</a>
+          </div></div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom" style="text-align:center;padding-bottom:22px">
+    <div style="width:120px;height:5px;border-radius:3px;background:rgba(20,21,24,.5);margin:0 auto"></div>
+  </div>
+</div>
+</body></html>

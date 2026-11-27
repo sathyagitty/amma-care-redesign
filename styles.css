@@ -142,3 +142,53 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .lv-phone.hc .lv-card{border:2px solid #000;box-shadow:none}
 .lv-phone.hc .lv-btn-primary{background:#000;color:#FFE866}
 .lv-phone.hc .lv-btn-secondary,.lv-phone.hc .lv-btn-audio{border-color:#000}
+
+/* ---------- Feature screens (08–20) ---------- */
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.av-p{background:#FFE2C8;color:#7A3A0A}.av-a{background:#DCE8FF;color:#1E3F8A}.av-l{background:#EADFFB;color:#5A2E8F}.av-k{background:#E4F5EB;color:#12683E}
+.sub-t{font-size:12px;font-weight:500;color:var(--ink-3)}
+.navbar .t .sub-t{display:block;margin-top:1px}
+.section-label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:20px 4px 8px;display:flex;align-items:center;gap:6px}
+.section-label i{width:8px;height:8px;border-radius:50%;display:block}
+/* diff rows */
+.diff{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.diff:last-child{border-bottom:0}
+.diff .rail{width:4px;align-self:stretch;border-radius:4px;flex:none}
+.strike{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--ink-3)}
+.check{width:24px;height:24px;border-radius:8px;border:2px solid #BFB9AF;display:grid;place-items:center;flex:none;background:#fff;cursor:pointer}
+.check.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.check svg{width:14px;height:14px;stroke-width:3}
+/* timeline */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 18px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-28px;top:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--line)}
+.tl-dot svg{width:12px;height:12px;stroke-width:3}
+.tl-dot.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.tl-dot.live{background:var(--warn);border-color:var(--warn);box-shadow:0 0 0 5px var(--warn-soft)}
+.tl-dot.lab{background:#fff;border-color:var(--ink)}
+.tl-dot.med{background:#DCE8FF;border-color:#5B7FD6}
+.tl-dot.miss{background:var(--bad-soft);border-color:var(--bad)}
+/* switch */
+.switch{width:44px;height:26px;border-radius:999px;background:#D6D2CA;position:relative;border:0;flex:none;transition:background .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch.on{background:var(--ok-ink)}
+.switch.on::after{transform:translateX(18px)}
+.note{font-size:12px;color:var(--ink-3);line-height:1.45}
+
+/* Low-glare preset (cataracts / glare sensitivity): warm amber on charcoal, no pure white */
+.lv-phone.glare{background:#1A1816 !important;color:#FFD9A0}
+.glare .status{color:#FFD9A0 !important}
+.glare .lv-label{color:#D9B98A !important}
+.glare .lv-body{color:#F2CF9A}
+.glare .lv-now{background:#2B2520;box-shadow:none;border:1px solid #4A3E33;color:#FFD9A0}
+.glare .lv-card{background:#24211E;box-shadow:none;border-color:#3A342E}
+.glare .lv-btn-primary{background:#FFB547;color:#1A1816}
+.glare .lv-btn-secondary,.glare .lv-btn-audio{background:#24211E !important;color:#FFD9A0;border-color:#8A7558 !important}
+.glare .lv-done+.lv-done{border-color:#3A342E}
+.glare .lv-check{background:#23382B;color:#8FE0AE}
+.glare [style*="#12683E"]{color:#8FE0AE !important}
+.glare [style*="#2BA36A"]{background:#8FE0AE !important}
+.glare .lv-pill-tray{background:linear-gradient(140deg,#4A443E,#2F2B27);box-shadow:none}
+.glare .lv-pill-shape{background:radial-gradient(circle at 35% 30%,#E9DFCF,#BDB2A2)}

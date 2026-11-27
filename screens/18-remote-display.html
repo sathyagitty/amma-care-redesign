@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Caregiver · Amma's display settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+  .presets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .preset{border-radius:20px;background:#fff;box-shadow:var(--shadow);padding:10px;border:2px solid transparent;text-align:left;font-family:inherit;cursor:pointer}
+  .preset.on{border-color:var(--ink)}
+  .sw{height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:15px}
+  .seg2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--fill);padding:4px;border-radius:999px}
+  .seg2 button{height:34px;border-radius:999px;border:0;background:transparent;font:600 13px Inter;color:var(--ink-2);cursor:pointer}
+  .seg2 button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(20,21,24,.1)}
+  .setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .setrow:last-child{border-bottom:0}
+  input[type=range]{width:100%;accent-color:#141518}
+</style></head>
+<body class="screen">
+<div class="phone">
+  <div class="status"><span>9:41</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+  <div class="scroll">
+    <div class="navbar">
+      <a href="01-caregiver-home.html" class="icon-btn" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <div class="t">Amma's display<span class="sub-t">Changes reach her phone instantly</span></div>
+      <div style="width:42px"></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:18px">Made for her eyes</div>
+    <div class="presets" role="radiogroup">
+      <button class="preset on" role="radio" aria-checked="true"><div class="sw" style="background:#FFDDB8;color:#111215">Aa</div><div class="sm b" style="margin-top:8px">Standard</div><div class="xs faint">Warm, soft</div></button>
+      <button class="preset" role="radio" aria-checked="false"><div class="sw" style="background:#1A1816;color:#FFD9A0">Aa</div><div class="sm b" style="margin-top:8px">Low glare</div><div class="xs faint">Cataracts</div></button>
+      <button class="preset" role="radio" aria-checked="false"><div class="sw" style="background:#FFFDF9;color:#111215;font-size:22px"><span style="width:16px;height:16px;border:4px solid #111215;border-radius:50%"></span>Aa</div><div class="sm b" style="margin-top:8px">Big &amp; wide</div><div class="xs faint">Macular</div></button>
+      <button class="preset" role="radio" aria-checked="false"><div class="sw" style="background:#FFE866;color:#000;border:2px solid #000">Aa</div><div class="sm b" style="margin-top:8px">High contrast</div><div class="xs faint">Blurry vision</div></button>
+    </div>
+
+    <div class="card" style="margin-top:12px;padding:4px 16px">
+      <div class="setrow" style="display:block">
+        <div class="between"><span class="sm b">Text size</span><span class="sm muted tnum" id="sz">130%</span></div>
+        <div class="hstack" style="gap:10px;margin-top:6px"><span class="xs b">A</span><input type="range" min="100" max="200" step="10" value="130" oninput="document.getElementById('sz').textContent=this.value+'%'" aria-label="Text size"/><span class="lg b">A</span></div>
+      </div>
+      <div class="setrow"><span class="sm b">Voice speed</span><div class="seg2" style="width:170px"><button class="on">Slow</button><button>Normal</button></div></div>
+      <div class="setrow"><span class="sm b">Language</span><div class="seg2" style="width:200px"><button class="on">Tamil</button><button>Hindi</button><button>English</button></div></div>
+      <div class="setrow"><span class="sm b">Speak &amp; vibrate on every tap</span><button class="switch on" aria-label="Speak and vibrate on every tap" onclick="this.classList.toggle('on')"></button></div>
+    </div>
+  </div>
+  <div class="bottom"><button class="btn dark" onclick="this.textContent='Updated on Amma\'s phone ✓'">Update Amma's phone</button></div>
+</div>
+<script>
+  document.querySelectorAll('.preset').forEach(p=>p.onclick=()=>{document.querySelectorAll('.preset').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-checked','false')});p.classList.add('on');p.setAttribute('aria-checked','true')});
+  document.querySelectorAll('.seg2').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+</script>
+</body></html>
