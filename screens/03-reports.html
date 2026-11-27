@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Caregiver · Reports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/></head>
+<body class="screen">
+<!-- Caregiver · Reports -->
+<div class="phone">
+      <div class="status"><span>9:41</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+      <div class="scroll">
+        <div class="navbar"><div class="icon-btn"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></div><h2>Amma's reports</h2></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="card hstack" style="padding:12px"><div class="dot" style="background:var(--ok-soft);color:var(--ok);width:34px;height:34px"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg></div><div><div class="sm b">WhatsApp</div><div class="xs faint">PDF or photo</div></div></div>
+          <div class="card hstack" style="padding:12px"><div class="dot" style="background:var(--brand-soft);color:var(--brand);width:34px;height:34px"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><div><div class="sm b">Scan paper</div><div class="xs faint">Camera</div></div></div>
+        </div>
+
+        <div class="between" style="margin:18px 4px 8px"><span class="md bb">Blood test · 26 Nov</span><span class="xs faint">via WhatsApp</span></div>
+        <div class="list">
+          <script>
+            [['HbA1c','3-month sugar','7.4%','7.9','ok','Better',.62],
+             ['Fasting sugar','','132','148','ok','Better',.58],
+             ['Creatinine','kidney','1.0','1.0','neutral','Same',.4],
+             ['LDL cholesterol','','128','116','warn','Watch',.74]].forEach(([n,s,v,w,k,l,p])=>document.write(
+            `<div class="item" style="display:block;padding:12px 0">
+              <div class="between"><div><div class="md b">${n}</div><div class="xs faint">${s?s+' · ':''}was ${w}</div></div><span style="font-size:20px;font-weight:700;letter-spacing:-.02em">${v}</span></div>
+              <div class="hstack" style="margin-top:8px;gap:12px"><div style="flex:1;position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#BFE6D2 0 45%,#F6DFAE 45% 75%,#F4C3C3 75%)"><span style="position:absolute;left:${p*100}%;top:-3px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translateX(-50%)"></span></div><span class="pill ${k}" style="min-width:68px;justify-content:center">${k=='ok'?'↓ ':k=='warn'?'↑ ':''}${l}</span></div>
+            </div>`));
+          </script>
+        </div>
+
+        <div class="card" style="margin-top:12px;background:var(--brand-soft)">
+          <div class="between"><span class="md bb">In simple words</span>
+            <span class="pill" style="background:#fff;color:var(--brand)">🔊 Tamil</span></div>
+          <div class="sm" style="line-height:1.5;margin-top:6px;color:#2a3550">Sugar control is better than August. Kidneys are steady. Cholesterol went up a little — ask the doctor at the next visit.</div>
+        </div>
+      </div>
+      <div class="bottom"><button class="btn primary">Open doctor brief</button></div>
+    </div>
+</body></html>
