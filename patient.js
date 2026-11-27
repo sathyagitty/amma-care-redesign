@@ -27,7 +27,7 @@ const PATIENT = {
   language: 'Tamil, some English',
 };
 
-const SUMMARY_URL = 'https://sathyagitty.github.io/amma-care-redesign/screens/24-emergency-summary.html';
+const SUMMARY_URL = 'https://amma-care-eight.vercel.app/screens/24-emergency-summary';
 
 /* Offline-readable text: any phone camera shows this even with no internet. URL gives the full page. */
 function emergencyQRText(p = PATIENT) {
