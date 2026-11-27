@@ -1,60 +1,57 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Caregiver · Add medicine</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Doto:wght@700;800;900&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="../styles.css"/></head>
 <body class="screen">
-<!-- Caregiver · Add medicine -->
 <div class="phone">
-      <div class="status"><span>9:41</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
-      <div class="scroll">
-        <div class="navbar"><div class="icon-btn"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></div><h2>New medicine</h2></div>
+  <div class="status"><span>9:41</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+  <div class="scroll">
+    <div class="navbar"><div class="icon-btn"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></div><div class="t">Step 2 / 3</div><div style="width:42px"></div></div>
+    <div class="title" style="font-size:26px">New medicine</div>
+    <div class="sm muted" style="margin-top:4px">Choose when Amma should take it</div>
 
-        <div class="card hstack" style="gap:14px">
-          <div style="width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,#DCE6F5,#B9C9E6);display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:12px;flex:none">
-            <script>for(let i=0;i<6;i++)document.write('<span style="background:#fff;border-radius:50%;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)"></span>')</script>
-          </div>
-          <div style="flex:1">
-            <div style="font-size:18px;font-weight:700">Amlodipine 5 mg</div>
-            <div class="xs muted" style="margin-top:3px;line-height:1.4">Read from the strip photo. Amma sees this photo, not the name.</div>
-            <div class="sm b" style="color:var(--brand);margin-top:6px">Retake photo</div>
-          </div>
-        </div>
+    <div class="card hstack" style="gap:14px;margin-top:16px;padding:14px">
+      <div class="strip" style="width:64px;height:64px;gap:5px;padding:11px"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div style="flex:1">
+        <div class="lg b">Amlodipine 5 mg</div>
+        <div class="xs muted" style="margin-top:3px;line-height:1.4">Read from the strip photo. Amma sees this photo, not the name.</div>
+      </div>
+      <div class="icon-btn" style="width:36px;height:36px;box-shadow:none;background:var(--fill)"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+    </div>
 
-        <div class="eyebrow">When, by meal</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <script>
-            [['Before tea','6:30'],['After breakfast','8:30'],['After lunch','1:00',1],['After dinner','8:30']].forEach(([t,h,on])=>document.write(
-              `<div style="background:${on?'var(--ink)':'var(--card)'};color:${on?'#fff':'var(--ink)'};border-radius:16px;padding:12px 14px">
-                <div class="between"><span class="sm b">${t}</span>${on?'<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg>':''}</div>
-                <div class="xs" style="opacity:.6;margin-top:3px">${on?'1 tablet · ':''}~${h}</div></div>`));
-          </script>
-        </div>
+    <div class="eyebrow">When, by meal</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+      <script>
+        [['Before','tea','6:30'],['After','breakfast','8:30'],['After','lunch','1:00',1],['After','dinner','8:30']].forEach(([a,b,t,on])=>document.write(
+        `<div style="border-radius:18px;padding:12px 4px;text-align:center;background:${on?'var(--ink)':'#fff'};color:${on?'#fff':'var(--ink)'};box-shadow:${on?'none':'var(--shadow)'}">
+           <div class="xs" style="opacity:.6">${a}</div><div class="sm b" style="margin-top:2px">${b}</div><div class="xs" style="margin-top:8px;opacity:${on?.8:.5}">${t}</div></div>`));
+      </script>
+    </div>
 
-        <div class="eyebrow">Your voice, not an alarm</div>
-        <div class="card hstack" style="gap:12px">
-          <div class="dot" style="width:40px;height:40px;background:var(--brand);color:#fff"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#fff;stroke:none"><path d="M8 5v14l11-7z"/></svg></div>
-          <div style="flex:1;min-width:0">
-            <div class="sm b">“Amma, BP tablet time, after lunch”</div>
-            <div class="hstack" style="gap:2px;margin-top:6px;height:18px">
-              <script>[4,8,12,6,14,10,16,8,5,12,9,14,6,10,4,8,12,6,9,5,7,4].forEach((h,i)=>document.write(`<span style="width:3px;height:${h}px;border-radius:2px;background:${i<9?'var(--brand)':'#D4DBEA'}"></span>`))</script>
-              <span class="xs faint" style="margin-left:6px">0:03</span>
-            </div>
-          </div>
-          <span class="sm b" style="color:var(--brand)">Redo</span>
-        </div>
-
-        <div class="eyebrow">Stock</div>
-        <div class="card between">
-          <div><div class="md b">Tablets at home</div><div class="xs muted" style="margin-top:2px">We'll alert you 5 days before</div></div>
-          <div class="hstack" style="gap:0;background:var(--fill);border-radius:999px;padding:3px">
-            <span class="icon-btn" style="width:34px;height:34px"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span>
-            <span class="md bb" style="width:36px;text-align:center">30</span>
-            <span class="icon-btn" style="width:34px;height:34px"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-          </div>
+    <div class="eyebrow">Your voice, not an alarm</div>
+    <div class="sunset" style="border-radius:24px;padding:14px;display:flex;align-items:center;gap:12px;background:var(--sunset-soft)">
+      <div class="icon-btn dark" style="width:44px;height:44px"><svg viewBox="0 0 24 24" style="fill:#fff;stroke:none;width:16px;height:16px"><path d="M8 5v14l11-7z"/></svg></div>
+      <div style="flex:1;min-width:0">
+        <div class="sm b">“Amma, BP tablet time, after lunch”</div>
+        <div class="hstack" style="gap:2px;margin-top:7px;height:18px">
+          <script>[4,8,12,6,14,10,16,8,5,12,9,14,6,10,4,8,12,6,9,5].forEach((h,i)=>document.write(`<span style="width:3px;height:${h}px;border-radius:2px;background:${i<8?'#E8761E':'rgba(232,118,30,.3)'}"></span>`))</script>
+          <span class="xs muted" style="margin-left:6px">0:03</span>
         </div>
       </div>
-      <div class="bottom"><button class="btn primary">Save &amp; send to Amma's phone</button></div>
+      <span class="sm b" style="color:#B5520C">Redo</span>
     </div>
+
+    <div class="eyebrow">Stock</div>
+    <div class="card between" style="padding:14px 14px 14px 16px">
+      <div><div class="md b">Tablets at home</div><div class="xs muted" style="margin-top:2px">Lasts ~30 days · alert 5 days before</div></div>
+      <div class="hstack" style="gap:0;background:var(--fill);border-radius:999px;padding:3px">
+        <span class="icon-btn" style="width:34px;height:34px;box-shadow:none"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span>
+        <span class="md bb" style="width:34px;text-align:center">30</span>
+        <span class="icon-btn" style="width:34px;height:34px;box-shadow:none"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </div>
+    </div>
+  </div>
+  <div class="bottom"><button class="btn dark">Save &amp; send to Amma's phone</button></div>
+</div>
 </body></html>

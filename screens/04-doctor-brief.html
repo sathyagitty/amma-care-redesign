@@ -1,44 +1,45 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Caregiver · Doctor brief</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Doto:wght@700;800;900&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="../styles.css"/></head>
 <body class="screen">
-<!-- Caregiver · Doctor brief -->
-<div class="phone" style="background:#fff">
-      <div class="status"><span>9:41</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
-      <div class="scroll">
-        <div class="between" style="margin:6px 0 16px">
-          <div class="icon-btn" style="background:var(--fill)"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></div>
-          <span class="pill neutral">CLINIC MODE</span>
-        </div>
-        <div style="font-size:26px;font-weight:800;letter-spacing:-.02em">Kamala S.</div>
-        <div class="sm muted" style="margin-top:2px">64 · F · Type 2 diabetes, high BP</div>
+<div class="phone" style="background:#FDFCFA">
+  <div class="status"><span>9:41</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+  <div class="scroll">
+    <div class="navbar"><div class="icon-btn"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></div><div class="t"></div><span class="chip neutral" style="height:30px">Clinic mode</span></div>
 
-        <div class="hstack" style="margin-top:14px;background:var(--bad-soft);color:var(--bad);border-radius:14px;padding:12px 14px">
-          <svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 18h.01"/></svg>
-          <span class="md bb">Allergy: Sulfa drugs</span>
-        </div>
+    <div class="title" style="font-size:28px">Kamala S.</div>
+    <div class="sm muted" style="margin-top:2px">64 · Female · Type 2 diabetes, high BP</div>
 
-        <div class="eyebrow" style="margin-left:0">Current medicines</div>
-        <script>
-          [['Metformin 500 mg','Before tea · After dinner'],['Amlodipine 5 mg','After lunch'],['Vitamin D3','Before tea']].forEach(([a,b])=>document.write(
-          `<div class="between" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="md b">${a}</span><span class="sm muted">${b}</span></div>`));
-        </script>
-
-        <div class="eyebrow" style="margin-left:0">Last 3 tests <span style="text-transform:none;letter-spacing:0;font-weight:500">· Aug → Nov</span></div>
-        <script>
-          [['HbA1c %','8.2','7.9','7.4','ok'],['BP (home avg)','146','140','134','ok'],['LDL mg/dL','110','116','128','warn']].forEach(([a,x,y,z,k])=>document.write(
-          `<div class="between" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="md b">${a}</span>
-           <span class="sm" style="font-variant-numeric:tabular-nums"><span class="faint">${x} &nbsp;${y}</span> &nbsp;<b style="color:var(--${k=='ok'?'ok':'warn'})">${z}</b></span></div>`));
-        </script>
-
-        <div class="between" style="margin-top:16px;background:var(--ok-soft);border-radius:16px;padding:14px 16px">
-          <div><div class="sm b" style="color:#17603f">Doses on time</div><div class="xs" style="color:#3f7d60">Last 30 days</div></div>
-          <span style="font-size:28px;font-weight:800;color:var(--ok);letter-spacing:-.02em">92%</span>
-        </div>
-      </div>
-      <div class="bottom hstack" style="background:#fff;gap:10px"><button class="btn ghost">Share PDF</button><button class="btn primary">Done</button></div>
+    <div class="hstack" style="margin-top:14px;gap:8px">
+      <span class="chip bad" style="height:32px;font-size:13px">⚠ Allergy: Sulfa drugs</span>
     </div>
+
+    <!-- adherence -->
+    <div class="vital" style="border-radius:24px;padding:16px 18px;margin-top:14px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#FBE9D3 0%,#CDEEBD 45%,#5CC985 100%)">
+      <div><div class="sm b">Doses on time</div><div class="xs" style="opacity:.6">Last 30 days</div></div>
+      <div class="dotnum" style="font-size:44px;color:#fff;text-shadow:0 2px 10px rgba(30,122,72,.3)">92%</div>
+    </div>
+
+    <div class="eyebrow">Current medicines</div>
+    <div class="list">
+      <script>
+        [['Metformin 500 mg','Before tea · After dinner'],['Amlodipine 5 mg','After lunch'],['Vitamin D3','Before tea']].forEach(([a,b])=>document.write(
+        `<div class="item" style="padding:11px 0"><span class="md b" style="flex:1">${a}</span><span class="xs muted">${b}</span></div>`));
+      </script>
+    </div>
+
+    <div class="eyebrow">Last 3 tests <span class="faint">Aug · Sep · Nov</span></div>
+    <div class="list">
+      <script>
+        [['HbA1c %','8.2','7.9','7.4','ok'],['BP (home avg)','146','140','134','ok'],['LDL mg/dL','110','116','128','warn']].forEach(([a,x,y,z,k])=>document.write(
+        `<div class="item" style="padding:11px 0"><span class="md b" style="flex:1">${a}</span>
+          <span class="sm faint" style="font-variant-numeric:tabular-nums;width:70px;text-align:right">${x} · ${y}</span>
+          <span class="chip ${k}" style="width:48px;justify-content:center">${z}</span></div>`));
+      </script>
+    </div>
+  </div>
+  <div class="bottom hstack" style="gap:10px"><button class="btn light">Share PDF</button><button class="btn dark">Done</button></div>
+</div>
 </body></html>

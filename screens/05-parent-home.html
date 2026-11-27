@@ -1,44 +1,42 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Parent · Home</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Doto:wght@700;800;900&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="../styles.css"/></head>
 <body class="screen">
-<!-- Parent · Home -->
-<div class="phone" style="background:#FBF7EF">
-      <div class="status"><span>9:41</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
-      <div class="scroll" style="padding:4px 20px">
-        <div class="between">
-          <span class="pill ok" style="height:30px;font-size:13px">● இணைப்பில் உள்ளது</span>
-          <span class="pill neutral" style="height:34px;font-size:14px;padding:0 14px;background:#fff;border:1px solid var(--line)">English</span>
-        </div>
-        <div style="font-size:30px;font-weight:800;margin:16px 0 14px;white-space:nowrap">வணக்கம் அம்மா</div>
+<div class="phone">
+  <div class="status"><span>12:58</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
+  <div class="scroll" style="padding:4px 20px">
+    <span class="chip ok" style="height:30px;font-size:13px">● Connected to Priya</span>
+    <div style="font-size:34px;font-weight:500;letter-spacing:-.03em;margin:14px 0 16px;line-height:1.1">Good afternoon,<br>Amma</div>
 
-        <div style="background:#fff;border-radius:28px;padding:18px;box-shadow:0 0 0 3px var(--ink)">
-          <span class="pill warn" style="height:30px;font-size:14px;padding:0 12px">⏰ இப்போது</span>
-          <div class="hstack" style="gap:14px;margin-top:14px;align-items:center">
-            <div style="width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#DCE6F5,#B9C9E6);display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:10px;flex:none">
-              <script>for(let i=0;i<6;i++)document.write('<span style="background:#fff;border-radius:50%"></span>')</script>
-            </div>
-            <div>
-              <div style="font-size:21px;font-weight:800;line-height:1.3">மதிய உணவுக்குப் பின்</div>
-              <div class="md muted" style="margin-top:4px">BP மாத்திரை · 1 வெள்ளை</div>
-            </div>
-          </div>
-          <button class="btn" style="margin-top:16px;height:60px;font-size:20px;background:var(--ok);color:#fff;font-weight:700">
-            <svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg>எடுத்தேன்</button>
-        </div>
-
-        <div class="hstack" style="margin-top:14px;background:#F1EADB;border-radius:22px;padding:14px 16px;gap:14px">
-          <div style="flex:1"><div class="sm muted b">அடுத்து · இரவு 8:30</div><div style="font-size:18px;font-weight:700;margin-top:2px">இரவு உணவுக்குப் பின்</div><div class="sm muted">சுகர் மாத்திரை</div></div>
-          <div class="dot" style="width:52px;height:52px;background:var(--ink);color:#fff"><svg viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></div>
-        </div>
-
-        <div style="margin-top:10px">
-          <div class="hstack" style="padding:6px 4px"><div class="dot ok" style="width:30px;height:30px"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><span style="font-size:17px;font-weight:600;flex:1">டீக்கு முன்</span><span class="md" style="color:var(--ok);font-weight:600">எடுத்தாச்சு</span></div>
-          <div class="hstack" style="padding:8px 4px"><div class="dot ok" style="width:30px;height:30px"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><span style="font-size:17px;font-weight:600;flex:1">காலை உணவுக்குப் பின்</span><span class="md" style="color:var(--ok);font-weight:600">எடுத்தாச்சு</span></div>
+    <!-- NOW -->
+    <div class="sunset" style="border-radius:32px;padding:20px;position:relative;overflow:hidden">
+      <div style="position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(255,255,255,.5)"></div>
+      <div style="position:absolute;right:-15px;top:-15px;width:120px;height:120px;border-radius:50%;border:1px solid rgba(255,255,255,.5)"></div>
+      <span class="chip" style="background:rgba(255,255,255,.6);color:#7A3A0A;height:30px;font-size:14px">Now · 1:00 PM</span>
+      <div class="hstack" style="gap:14px;margin-top:16px">
+        <div class="strip" style="width:68px;height:68px;gap:5px;padding:12px;background:rgba(255,255,255,.55)"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div>
+          <div style="font-size:26px;font-weight:600;letter-spacing:-.02em">After lunch</div>
+          <div class="md" style="opacity:.75;margin-top:2px">BP tablet · 1 white</div>
         </div>
       </div>
+      <button class="btn dark" style="margin-top:18px;height:64px;font-size:20px">
+        <svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke-width:2.6"><path d="M5 12l5 5 9-10"/></svg>I took it</button>
     </div>
+
+    <!-- NEXT -->
+    <div class="card hstack" style="margin-top:12px;padding:16px 16px 16px 18px;gap:14px">
+      <div style="flex:1"><div class="sm muted b">Next · 8:30 PM</div><div style="font-size:20px;font-weight:600;margin-top:2px">After dinner</div><div class="sm muted">Sugar tablet</div></div>
+      <div class="icon-btn" style="width:56px;height:56px;background:var(--fill);box-shadow:none"><svg viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></div>
+    </div>
+
+    <!-- DONE -->
+    <div style="margin-top:14px">
+      <div class="hstack" style="padding:8px 4px"><div class="tick ok" style="width:32px;height:32px"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><span class="lg b" style="flex:1">Before tea</span><span class="md b" style="color:var(--ok)">Taken</span></div>
+      <div class="hstack" style="padding:8px 4px"><div class="tick ok" style="width:32px;height:32px"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><span class="lg b" style="flex:1">After breakfast</span><span class="md b" style="color:var(--ok)">Taken</span></div>
+    </div>
+  </div>
+</div>
 </body></html>
