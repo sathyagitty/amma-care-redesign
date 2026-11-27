@@ -4,11 +4,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Doto:wght@700;800;900&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="../styles.css"/>
 <style>
-  .slot{border-radius:18px;padding:11px 4px;text-align:center;background:#fff;color:var(--ink);box-shadow:var(--shadow);border:1.5px solid transparent;transition:all .15s ease}
+  .slot{border-radius:18px;padding:12px 14px;text-align:left;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:8px;align-items:end;background:#fff;color:var(--ink);box-shadow:var(--shadow);border:1.5px solid transparent;transition:all .15s ease}
   .slot.on{background:var(--ink);color:#fff;box-shadow:none}
   .slot .meal-a{font-size:11px;opacity:.68}
   .slot .meal-b{font-size:13px;font-weight:700;margin-top:2px}
-  .slot .meal-t{font-size:11px;margin-top:7px;opacity:.7;font-variant-numeric:tabular-nums}
+  .slot .meal-t{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
   .wave{display:flex;align-items:center;gap:2.5px;margin-top:7px;height:18px}
   .wave span{width:3px;border-radius:2px;background:rgba(154,66,4,.3);transition:background .15s}
   .wave span.lit{background:#B5520C}
@@ -40,7 +40,7 @@
     </div>
 
     <div class="eyebrow">When, by meal <span class="faint" id="doseLabel">1× daily</span></div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px" id="slotGrid"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="slotGrid"></div>
 
     <div class="eyebrow">
       <span>Your voice, not an alarm</span>
@@ -54,7 +54,7 @@
         <div class="sm b" id="voiceText">“Amma, BP tablet time, after lunch”</div>
         <div class="wave" id="waveBars"></div>
       </div>
-      <button class="sm b" style="color:#9A4204;background:none;border:0;padding:6px" onclick="showToast('Hold to re-record voice note')">Redo</button>
+      <button class="chip warn" style="border:0;min-height:36px;padding:0 14px;font-size:13px" onclick="showToast('Hold to re-record voice note')">Redo</button>
     </div>
 
     <div class="amma-preview" id="ammaPreview">

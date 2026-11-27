@@ -18,6 +18,12 @@
   --shadow:0 1px 2px rgba(20,21,24,.05),0 8px 24px rgba(20,21,24,.06);
   --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   --dot:"Doto","Inter",monospace;
+  /* spacing rhythm (4-pt base). Between groups is >= 2x within a group. */
+  --pad:20px;      /* screen side padding */
+  --s-tight:6px;   /* heading -> its subheading */
+  --s-gap:12px;    /* card -> card, label -> content */
+  --s-nav:16px;    /* navbar -> first content */
+  --s-section:24px;/* group -> next group */
 }
 *{box-sizing:border-box;margin:0}
 body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -36,10 +42,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .status .icons{display:flex;gap:5px;align-items:center}
 .status .icons i{display:block;width:16px;height:10px;border-radius:2px;background:currentColor;opacity:.85}
 .status .icons i.batt{width:24px;border-radius:3px}
-.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 18px 18px;scrollbar-width:none}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px var(--pad) 20px;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
 .phone:has(.tabbar) .scroll{padding-bottom:104px}
-.bottom{flex:none;padding:12px 18px 26px}
+.bottom{flex:none;padding:12px var(--pad) 24px}
 
 /* type */
 .xs{font-size:12px}.sm{font-size:13px}.md{font-size:15px}.lg{font-size:17px}
@@ -64,12 +70,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .vital{background:var(--vital);color:var(--vital-ink)}
 
 /* controls */
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:999px;font:600 15px var(--font);border:0;width:100%;transition:transform .12s ease,opacity .15s ease,background .15s ease}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 20px;white-space:nowrap;text-decoration:none;border-radius:999px;font:600 15px var(--font);border:0;width:100%;transition:transform .12s ease,opacity .15s ease,background .15s ease}
 .btn:active{transform:scale(.985)}
 .btn.dark{background:var(--ink);color:#fff}
 .btn.light{background:#fff;color:var(--ink);box-shadow:var(--shadow);border:1px solid var(--line)}
 .btn.soft{background:rgba(255,255,255,.72);color:#2A1607}
-.btn.sm{height:44px;font-size:14px}
+.btn.sm{height:44px;font-size:14px;padding:0 16px}
 .chip{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
 .chip.ok{background:var(--ok-soft);color:var(--ok-ink)}
 .chip.warn{background:var(--warn-soft);color:var(--warn-ink)}
@@ -124,8 +130,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .lv-body{font-size:18px;font-weight:600;color:#2D3139;line-height:1.3}
 .lv-card{background:#FFFFFF;border:1px solid transparent;border-radius:28px;padding:20px;box-shadow:0 1px 2px rgba(20,21,24,.05),0 10px 28px rgba(60,40,20,.07)}
 .lv-now{background:linear-gradient(160deg,#FFF1E2 0%,#FFDDB8 100%);border:1px solid transparent;border-radius:32px;padding:20px;color:#111215;box-shadow:0 1px 2px rgba(120,60,10,.06),0 14px 32px rgba(232,118,30,.16)}
-.lv-btn-primary{min-height:68px;border-radius:999px;background:#111215;color:#FFFFFF;font-size:22px;font-weight:700;border:0;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-decoration:none}
-.lv-btn-secondary{min-height:60px;border-radius:999px;background:#FFFFFF;color:#111215;font-size:19px;font-weight:700;border:2px solid #8F887D;display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.lv-btn-primary{min-height:68px;padding:0 24px;border-radius:999px;background:#111215;color:#FFFFFF;font-size:22px;font-weight:700;border:0;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-decoration:none}
+.lv-btn-secondary{min-height:60px;padding:0 24px;text-decoration:none;border-radius:999px;background:#FFFFFF;color:#111215;font-size:19px;font-weight:700;border:2px solid #8F887D;display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
 .lv-btn-audio{width:56px;height:56px;border-radius:50%;background:#FFFFFF;color:#111215;border:2px solid #8F887D;display:grid;place-items:center;flex:none;padding:0}
 .lv-btn-audio svg{width:24px;height:24px}
 .lv-btn-audio.wide{width:auto;height:52px;border-radius:999px;padding:0 20px;display:inline-flex;gap:8px;font-size:18px;font-weight:700}
@@ -239,7 +245,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .glare .swipe{background:linear-gradient(180deg,#B8DFAA,#AED9A0);color:#1A1816;box-shadow:none}
 .glare .swipe-fill,.glare .swipe.done{background:#C9E8BD}
 .glare .swipe-knob{background:#1A1816;color:#AED9A0}
-.glare .swipe.idle .swipe-label .txt{background-image:linear-gradient(100deg,rgba(26,24,22,.8) 40%,#1A1816 50%,rgba(26,24,22,.8) 60%)}
+@media (prefers-reduced-motion:no-preference){.glare .swipe.idle .swipe-label .txt{background-image:linear-gradient(100deg,rgba(26,24,22,.8) 40%,#1A1816 50%,rgba(26,24,22,.8) 60%)}}
 .glare .swipe-hint{color:#D9B98A}
 .hc .swipe{background:#1B4A12;color:#fff}
 
@@ -250,3 +256,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .dock .sos{background:var(--bad);color:#fff}
 .glare .dock button,.glare .dock a{background:#24211E;color:#FFD9A0;box-shadow:none;border:1px solid #3A342E}
 .glare .dock .sos{background:#8E3A2E;color:#FFE3DC}
+
+
+/* ---------- Spacing rhythm (applied to every screen's scroll area) ----------
+   !important because older screens carry one-off inline margins; this keeps one rhythm everywhere. */
+.scroll > *{margin-top:var(--s-gap) !important}
+.scroll > :first-child{margin-top:0 !important}
+.scroll > .navbar{margin-bottom:0 !important}
+.scroll > .navbar + *{margin-top:var(--s-nav) !important}
+.scroll > :is(.eyebrow,.section-label,.group,section:not(.lv-card,.lv-now,.card)){margin-top:var(--s-section) !important}
+.scroll > :is(.eyebrow,.section-label) + *{margin-top:0 !important}
+.eyebrow{margin-bottom:var(--s-gap) !important}
+.section-label{margin-bottom:8px !important}
+.scroll > :is(.title,.lv-h1,.lv-title,.lv-label) + :is(p,.sm,.lv-label,.lv-body,.lv-h1){margin-top:var(--s-tight) !important}
+.scroll > .lv-label + .lv-h1{margin-top:4px !important}
+.scroll > p + :is(.lv-now,.lv-card,.card,.stage,section){margin-top:20px !important}
+/* hero visuals on centred screens get room to breathe */
+.scroll > .hero{margin-top:28px !important}
+.scroll > .hero + *{margin-top:20px !important}
+.scroll > .hero:first-child{margin-top:0 !important}
+
+/* buttons sitting side by side get tighter side padding so labels stay on one line */
+:is(.hstack,[style*="grid-template-columns:1fr 1fr"]) > :is(.btn,.lv-btn-primary,.lv-btn-secondary){padding:0 14px;white-space:nowrap}
