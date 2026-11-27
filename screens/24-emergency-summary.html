@@ -6,34 +6,34 @@
 <script src="../patient.js"></script>
 <style>
   /* What a paramedic / ER doctor sees after scanning. Plain web page, no app or login needed. Dense, clinical, scannable. */
-  .k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-  .sec{background:#fff;border-radius:18px;padding:12px 14px;margin-top:10px;box-shadow:var(--shadow)}
-  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
-  td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
+  .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+  .sec{background:#fff;border-radius:18px;padding:16px 16px;margin-top:8px;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
   td:last-child{text-align:right;color:var(--ink-2)}
-  .url{height:34px;margin:0 16px 8px;border-radius:12px;background:#EFECE6;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--ink-2)}
+  .url{height:32px;margin:0 16px 8px;border-radius:12px;background:#EFECE6;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--ink-2)}
 </style></head>
 <body class="screen">
 <div class="phone" style="background:#F6F4F1">
   <div class="status"><span>3:14</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
   <div class="url">🔒 ammacare.app/e/k7Q2 · expires in 24 h</div>
-  <div id="band" style="background:var(--bad);color:#fff;padding:10px 18px">
-    <div class="xs bb" id="bandTitle" style="letter-spacing:.06em">EMERGENCY MEDICAL SUMMARY</div>
+  <div id="band" style="background:var(--bad);color:#fff;padding:8px 16px">
+    <div class="xs bb" id="bandTitle" style="letter-spacing:.05em;text-transform:uppercase">Emergency medical summary</div>
     <div class="xs" style="opacity:.9">Shared from patient's phone · updated today 1:01 PM</div>
   </div>
   <div class="scroll" id="root" style="padding:8px 16px 16px"></div>
 </div>
 <script>
   const p=PATIENT;
-  if(new URLSearchParams(location.search).get('for')==='doctor'){document.getElementById('band').style.background='var(--ink)';document.getElementById('bandTitle').textContent='PATIENT SUMMARY · FOR A NEW DOCTOR';}
+  if(new URLSearchParams(location.search).get('for')==='doctor'){document.getElementById('band').style.background='var(--ink)';document.getElementById('bandTitle').textContent='Patient summary · for a new doctor';}
   document.getElementById('root').innerHTML=`
   <div class="sec">
-    <div style="font-size:20px;font-weight:800">${p.name}</div>
-    <div class="sm muted">${p.age} y · ${p.sex} · Blood ${p.blood} · Speaks ${p.language}</div>
+    <div style="font-size:20px;font-weight:700">${p.name}</div>
+    <div class="sm muted">${p.age} years · ${p.sex} · Blood group ${p.blood} · Speaks ${p.language}</div>
   </div>
   <div class="sec" style="background:var(--bad-soft);box-shadow:none;border:1px solid var(--bad-line)">
     <div class="k" style="color:var(--bad-ink)">⚠ Allergies</div>
-    <div style="font-size:17px;font-weight:800;color:var(--bad-ink)">${p.allergies.join(', ')}</div>
+    <div style="font-size:16px;font-weight:700;color:var(--bad-ink)">${p.allergies.join(', ')}</div>
   </div>
   <div class="sec"><div class="k">Conditions</div><div class="md b">${p.conditions.join(' · ')}</div></div>
   <div class="sec"><div class="k">Current medicines · last taken</div>
@@ -43,7 +43,7 @@
     ${p.labs.map(l=>`<tr><td><b>${l.name}</b> ${l.value} <span class="xs muted">(${l.trend})</span></td><td class="xs">${l.date}</td></tr>`).join('')}</table></div>
   <div class="sec"><div class="k">Call</div>
     ${[...p.contacts.map(c=>[c.name+' · '+c.rel,c.phone]),...p.doctors.map(d=>[d.name+' · '+d.role,d.phone])].map(([n,ph])=>
-      `<a href="tel:${ph.replace(/\s/g,'')}" style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;min-height:44px"><span class="sm b">${n}</span><span class="sm" style="color:var(--ok-ink);font-weight:700">${ph} ›</span></a>`).join('')}
+      `<a href="tel:${ph.replace(/\s/g,'')}" style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;min-height:48px"><span class="sm b">${n}</span><span class="sm" style="color:var(--ok-ink);font-weight:700">${ph} ›</span></a>`).join('')}
   </div>`;
 </script>
 </body></html>

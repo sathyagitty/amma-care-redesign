@@ -4,14 +4,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="../styles.css"/>
 <style>
-  .chat{display:flex;flex-direction:column;gap:12px}
-  .msg{max-width:86%;padding:14px 16px;border-radius:24px;font-size:19px;font-weight:600;line-height:1.35}
+  .chat{display:flex;flex-direction:column;gap:16px}
+  .msg{max-width:86%;padding:16px 16px;border-radius:24px;font-size:18px;font-weight:600;line-height:1.35}
   .me{align-self:flex-end;background:#FFDDB8;border-bottom-right-radius:8px}
-  .bot{align-self:flex-start;background:#fff;border-bottom-left-radius:8px;box-shadow:0 1px 2px rgba(20,21,24,.05),0 8px 20px rgba(60,40,20,.06);display:flex;gap:10px;align-items:flex-start}
-  .bot .replay{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--fill);display:grid;place-items:center;color:var(--ink)}
+  .bot{align-self:flex-start;background:#fff;border-bottom-left-radius:8px;box-shadow:0 1px 2px rgba(20,21,24,.05),0 8px 20px rgba(60,40,20,.06);display:flex;gap:8px;align-items:flex-start}
+  .bot .replay{flex:none;width:44px;height:48px;border-radius:50%;border:0;background:var(--fill);display:grid;place-items:center;color:var(--ink)}
   .bot .replay svg{width:18px;height:18px}
   .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px}
-  .chips button{min-height:52px;border-radius:18px;border:2px solid #E2DCD2;background:#fff;font:700 16px var(--font);color:var(--ink)}
+  .chips button{min-height:56px;border-radius:18px;border:2px solid #E2DCD2;background:#fff;font:700 18px var(--font);color:var(--ink)}
   .mic{width:96px;height:96px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;margin:0 auto;position:relative;box-shadow:0 12px 28px rgba(20,21,24,.25)}
   .mic svg{width:40px;height:40px}
   .mic.on{background:var(--warn)}
@@ -23,12 +23,12 @@
 <body class="screen">
 <div class="phone lv-phone">
   <div class="status"><span>1:05</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
-  <div class="navbar" style="padding:0 20px">
+  <div class="navbar" style="padding:0 24px">
     <a href="05-parent-home.html" class="icon-btn" style="width:48px;height:48px" aria-label="Back to home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
-    <div class="t" style="font-size:19px;font-weight:800">Talk to me</div><div style="width:42px"></div>
+    <div class="t" style="font-size:18px;font-weight:800">Talk to me</div><div style="width:42px"></div>
   </div>
 
-  <main class="scroll" id="scroll" style="padding:16px 20px 12px">
+  <main class="scroll" id="scroll" style="padding:16px var(--pad) 16px">
     <div class="chat" id="chat" aria-live="polite">
       <div class="msg me">Did I take my BP tablet?</div>
       <div class="msg bot"><span style="flex:1">Yes, Amma. You took it at 1:01 PM. Don't take another one today.</span>
@@ -42,11 +42,11 @@
     <button onclick="ask('Tell Priya I feel dizzy')">Tell Priya…</button>
     <button onclick="ask('What medicines today?')">Today's medicines</button>
   </div>
-  <div style="padding:16px 20px 22px;text-align:center">
+  <div style="padding:16px var(--pad) 24px;text-align:center">
     <button class="mic" id="mic" onclick="listen()" aria-label="Tap and speak">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
     </button>
-    <p class="lv-label" id="micHint" style="margin-top:10px;font-size:16px">Tap and speak</p>
+    <p class="lv-label" id="micHint" style="margin-top:8px;font-size:18px">Tap and speak</p>
   </div>
 </div>
 <script>

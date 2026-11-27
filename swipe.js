@@ -10,7 +10,7 @@ function initSwipe(el, onDone){
   const knob=el.querySelector('.swipe-knob'), fill=el.querySelector('.swipe-fill'), text=el.querySelector('.swipe-label');
   const hint=el.nextElementSibling&&el.nextElementSibling.classList.contains('swipe-hint')?el.nextElementSibling:null;
   let startX=0,x=0,dragging=false,finished=false;
-  const pad=()=>knob.offsetWidth+12, max=()=>el.clientWidth-pad();
+  const pad=()=>knob.offsetWidth+16, max=()=>el.clientWidth-pad();
   const set=v=>{x=Math.max(0,Math.min(max(),v));knob.style.transform=`translateX(${x}px)`;fill.style.width=(x+pad())+'px';fill.style.opacity=Math.min(1,x/16);text.style.opacity=1-x/max()*1.2};
   function complete(){
     if(finished)return; finished=true; el.classList.remove('idle'); set(max()); el.classList.add('done');

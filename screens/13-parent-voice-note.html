@@ -12,25 +12,25 @@
 <body class="screen">
 <div class="phone lv-phone">
   <div class="status"><span>1:42</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
-  <main class="scroll" style="padding:16px 20px 0;display:flex;flex-direction:column;align-items:center;text-align:center">
-    <p class="lv-label" id="state" style="color:#7A3A0A;font-size:17px">Recording · <span class="tnum" id="tm">0:06</span></p>
-    <h1 class="lv-h1" style="margin-top:6px">Message for Priya</h1>
+  <main class="scroll" style="padding:16px var(--pad) 0;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <p class="lv-label" id="state" style="color:#7A3A0A;font-size:18px">Recording · <span class="tnum" id="tm">0:06</span></p>
+    <h1 class="lv-h1" style="margin-top:8px">Message for Priya</h1>
 
     <button type="button" class="rec hero" id="rec" onclick="stop()" aria-label="Stop recording"
-      style="margin-top:36px;position:relative;width:148px;height:148px;border:0;background:none;padding:0">
+      style="margin-top:40px;position:relative;width:148px;height:148px;border:0;background:none;padding:0">
       <span class="ring"></span><span class="ring r2"></span>
       <span style="position:absolute;inset:0;border-radius:50%;background:#E8761E;display:grid;place-items:center;color:#fff;box-shadow:0 14px 30px rgba(232,118,30,.35)">
         <svg id="ic" viewBox="0 0 24 24" style="width:56px;height:56px"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
       </span>
     </button>
-    <p class="lv-body" style="margin-top:16px;font-size:16px" id="hint">Tap to stop</p>
+    <p class="lv-body" style="margin-top:16px;font-size:18px" id="hint">Tap to stop</p>
 
     <div class="lv-card" style="margin-top:24px;width:100%;text-align:left">
-      <p class="lv-label" style="font-size:14px">Priya will also see these words</p>
-      <p style="font-size:22px;font-weight:700;line-height:1.35;margin-top:6px">“Felt a little dizzy after lunch<span id="caret" style="color:#E8761E">…</span>”</p>
+      <p class="lv-label" style="font-size:15px">Priya will also see these words</p>
+      <p style="font-size:22px;font-weight:700;line-height:1.35;margin-top:8px">“Felt a little dizzy after lunch<span id="caret" style="color:#E8761E">…</span>”</p>
     </div>
   </main>
-  <div class="bottom" id="actions" style="padding:12px 20px 24px;display:flex;flex-direction:column;gap:12px">
+  <div class="bottom" id="actions" style="padding:16px var(--pad) 24px;display:flex;flex-direction:column;gap:16px">
     <button type="button" class="lv-btn-primary" onclick="sendIt()">Send to Priya</button>
     <button type="button" class="lv-btn-secondary" onclick="location.reload()">Start again</button>
   </div>

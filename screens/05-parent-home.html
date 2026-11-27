@@ -10,14 +10,14 @@
 <div class="phone lv-phone" id="lvPhone">
   <div class="status"><span>1:00</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
 
-  <main class="scroll" style="padding:8px 20px 12px">
+  <main class="scroll" style="padding:8px var(--pad) 16px">
     <h1 class="lv-h1">Hello, Amma</h1>
-    <p class="lv-label" style="margin-top:6px;display:flex;align-items:center;gap:8px">
+    <p class="lv-label" style="margin-top:8px;display:flex;align-items:center;gap:8px">
       <span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:var(--ok)"></span>Priya can see your medicines
     </p>
 
     <!-- NOW -->
-    <section class="lv-now" id="nowCard" aria-labelledby="nowTitle" style="margin-top:18px">
+    <section class="lv-now" id="nowCard" aria-labelledby="nowTitle" style="margin-top:16px">
       <div class="between">
         <span class="lv-label" id="nowBadge" style="color:var(--warn-ink)">Now · 1:00 PM</span>
         <button type="button" class="lv-btn-audio" style="background:rgba(255,255,255,.75);border-color:transparent"
@@ -32,18 +32,18 @@
           <p class="lv-body" id="nowSub" style="margin-top:4px">1 white BP tablet</p>
         </div>
       </div>
-      <div style="margin-top:18px">
+      <div style="margin-top:16px">
         <div class="swipe" id="swipe" data-label="I took it" data-done="Taken at 1:01"></div>
         <p class="swipe-hint" aria-live="polite"></p>
       </div>
     </section>
 
     <!-- NEXT -->
-    <section class="lv-card" aria-labelledby="nextTitle" style="margin-top:12px;padding:16px 16px 16px 20px;display:flex;align-items:center;gap:12px">
+    <section class="lv-card" aria-labelledby="nextTitle" style="margin-top:16px;padding:16px 16px 16px 24px;display:flex;align-items:center;gap:16px">
       <div style="flex:1">
         <p class="lv-label">Next · 8:30 PM</p>
-        <h2 id="nextTitle" style="font-size:22px;font-weight:800;margin-top:2px">After dinner</h2>
-        <p class="lv-body" style="font-size:17px">1 sugar tablet</p>
+        <h2 id="nextTitle" style="font-size:22px;font-weight:800;margin-top:4px">After dinner</h2>
+        <p class="lv-body" style="font-size:18px">1 sugar tablet</p>
       </div>
       <button type="button" class="lv-btn-audio" onclick="speak('Next medicine at 8:30 PM, after dinner. 1 sugar tablet.')" aria-label="Hear next medicine">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
@@ -51,10 +51,10 @@
     </section>
 
     <!-- DONE -->
-    <section aria-labelledby="doneTitle" style="margin-top:22px;padding:0 4px">
+    <section aria-labelledby="doneTitle" style="margin-top:24px;padding:0 4px">
       <h2 class="lv-label" id="doneTitle" style="margin-bottom:4px">Done today</h2>
-      <div class="lv-done"><span class="lv-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex:1;font-size:19px;font-weight:700">Before tea</span><span class="lv-body" style="font-size:16px;color:var(--ok-ink)">6:40</span></div>
-      <div class="lv-done"><span class="lv-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex:1;font-size:19px;font-weight:700">After breakfast</span><span class="lv-body" style="font-size:16px;color:var(--ok-ink)">8:12</span></div>
+      <div class="lv-done"><span class="lv-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex:1;font-size:18px;font-weight:700">Before tea</span><span class="lv-body" style="font-size:18px;color:var(--ok-ink)"><time>6:40 AM</time></span></div>
+      <div class="lv-done"><span class="lv-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex:1;font-size:18px;font-weight:700">After breakfast</span><span class="lv-body" style="font-size:18px;color:var(--ok-ink)"><time>8:12 AM</time></span></div>
     </section>
   </main>
 

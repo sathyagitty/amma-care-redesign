@@ -35,7 +35,7 @@ function emergencyQRText(p = PATIENT) {
   return [
     'MEDICAL ID: ' + p.name + ' ' + p.age + p.sex[0] + ' ' + p.blood,
     'ALLERGY: SULFA DRUGS',
-    'DX: T2 diabetes, hypertension',
+    'DX: T2 diabetes, high blood pressure',
     'RX: ' + p.meds.slice(0, 3).map(m => m.name.replace(' mg', 'mg')).join(', '),
     'CALL: ' + p.contacts[0].name + ' ' + p.contacts[0].phone,
     SUMMARY_URL,

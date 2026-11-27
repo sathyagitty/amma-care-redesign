@@ -4,14 +4,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="../styles.css"/>
 <style>
-  .presets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .preset{border-radius:20px;background:#fff;box-shadow:var(--shadow);padding:10px;border:2px solid transparent;text-align:left;font-family:inherit;cursor:pointer}
+  .presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .preset{border-radius:20px;background:#fff;box-shadow:var(--shadow);padding:8px;border:2px solid transparent;text-align:left;font-family:inherit;cursor:pointer}
   .preset.on{border-color:var(--ink)}
-  .sw{height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:15px}
+  .sw{height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px}
   .seg2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--fill);padding:4px;border-radius:999px}
-  .seg2 button{height:34px;border-radius:999px;border:0;background:transparent;font:600 13px Inter;color:var(--ink-2);cursor:pointer}
+  .seg2 button{height:32px;padding:0 8px;border-radius:999px;border:0;background:transparent;font:600 14px Inter;color:var(--ink-2);cursor:pointer}
   .seg2 button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(20,21,24,.1)}
-  .setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .setrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
   .setrow:last-child{border-bottom:0}
   input[type=range]{width:100%;accent-color:#141518}
 </style></head>
@@ -25,18 +25,18 @@
       <div style="width:42px"></div>
     </div>
 
-    <div class="eyebrow" style="margin-top:18px">Made for her eyes</div>
+    <div class="eyebrow" style="margin-top:16px">Made for her eyes</div>
     <div class="presets" role="radiogroup">
       <button class="preset on" role="radio" aria-checked="true"><div class="sw" style="background:#FFDDB8;color:#111215">Aa</div><div class="sm b" style="margin-top:8px">Standard</div><div class="xs faint">Warm, soft</div></button>
       <button class="preset" role="radio" aria-checked="false"><div class="sw" style="background:#1A1816;color:#FFD9A0">Aa</div><div class="sm b" style="margin-top:8px">Low glare</div><div class="xs faint">Cataracts</div></button>
-      <button class="preset" role="radio" aria-checked="false"><div class="sw" style="background:#FFFDF9;color:#111215;font-size:22px"><span style="width:16px;height:16px;border:4px solid #111215;border-radius:50%"></span>Aa</div><div class="sm b" style="margin-top:8px">Big &amp; wide</div><div class="xs faint">Macular</div></button>
+      <button class="preset" role="radio" aria-checked="false"><div class="sw" style="background:#FFFDF9;color:#111215;font-size:20px"><span style="width:16px;height:16px;border:4px solid #111215;border-radius:50%"></span>Aa</div><div class="sm b" style="margin-top:8px">Big &amp; wide</div><div class="xs faint">Macular</div></button>
       <button class="preset" role="radio" aria-checked="false"><div class="sw" style="background:#FFE866;color:#000;border:2px solid #000">Aa</div><div class="sm b" style="margin-top:8px">High contrast</div><div class="xs faint">Blurry vision</div></button>
     </div>
 
-    <div class="card" style="margin-top:12px;padding:4px 16px">
+    <div class="card" style="margin-top:16px;padding:4px 16px">
       <div class="setrow" style="display:block">
         <div class="between"><span class="sm b">Text size</span><span class="sm muted tnum" id="sz">130%</span></div>
-        <div class="hstack" style="gap:10px;margin-top:6px"><span class="xs b">A</span><input type="range" min="100" max="200" step="10" value="130" oninput="document.getElementById('sz').textContent=this.value+'%'" aria-label="Text size"/><span class="lg b">A</span></div>
+        <div class="hstack" style="gap:8px;margin-top:8px"><span class="xs b">A</span><input type="range" min="100" max="200" step="10" value="130" oninput="document.getElementById('sz').textContent=this.value+'%'" aria-label="Text size"/><span class="lg b">A</span></div>
       </div>
       <div class="setrow"><span class="sm b">Voice speed</span><div class="seg2" style="width:170px"><button class="on">Slow</button><button>Normal</button></div></div>
       <div class="setrow"><span class="sm b">Language</span><div class="seg2" style="width:200px"><button class="on">Tamil</button><button>Hindi</button><button>English</button></div></div>

@@ -6,32 +6,32 @@
 <style>
   .pill-row{display:flex;align-items:center;gap:16px;min-height:84px}
   .pill-row+.pill-row{border-top:1px solid #EEEAE4}
-  .photo{width:68px;height:68px;border-radius:18px;background:linear-gradient(140deg,#EFE9E1,#DCD3C7);display:grid;place-items:center;flex:none;position:relative;box-shadow:inset 0 0 0 1px rgba(20,21,24,.08)}
-  .round{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#E7E3DC);box-shadow:0 2px 3px rgba(0,0,0,.25)}
+  .photo{width:68px;height:72px;border-radius:18px;background:linear-gradient(140deg,#EFE9E1,#DCD3C7);display:grid;place-items:center;flex:none;position:relative;box-shadow:inset 0 0 0 1px rgba(20,21,24,.08)}
+  .round{width:30px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#E7E3DC);box-shadow:0 2px 3px rgba(0,0,0,.25)}
   .oblong{width:44px;height:20px;border-radius:10px;background:radial-gradient(circle at 35% 30%,#fff,#E7E3DC);box-shadow:0 2px 3px rgba(0,0,0,.25);position:relative;overflow:hidden}
   .oblong.half{width:22px;border-radius:10px 2px 2px 10px}
   .caps{width:42px;height:18px;border-radius:9px;background:linear-gradient(90deg,#E9799A 0 50%,#FFE0E8 50%);box-shadow:0 2px 3px rgba(0,0,0,.25);transform:rotate(-20deg)}
-  .count{position:absolute;right:-6px;top:-6px;min-width:28px;height:28px;border-radius:14px;background:#111215;color:#fff;font-size:15px;font-weight:800;display:grid;place-items:center;padding:0 6px}
+  .count{position:absolute;right:-6px;top:-6px;min-width:28px;height:28px;border-radius:14px;background:#111215;color:#fff;font-size:15px;font-weight:800;display:grid;place-items:center;padding:0 8px}
 </style>
 <script src="../swipe.js"></script></head>
 <body class="screen">
 <div class="phone lv-phone" style="background:linear-gradient(180deg,#FFFAF4 0%,#FFEBD3 100%)">
   <div class="status"><span>1:00</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
-  <main class="scroll" style="padding:12px 20px 0">
-    <p class="lv-label" style="color:#7A3A0A;font-size:17px">1:00 PM · After lunch</p>
+  <main class="scroll" style="padding:16px var(--pad) 0">
+    <p class="lv-label" style="color:#7A3A0A;font-size:18px">1:00 PM · After lunch</p>
     <h1 class="lv-h1" style="margin-top:4px">Take these 3</h1>
 
-    <div class="lv-card" style="margin-top:16px;padding:4px 20px">
+    <div class="lv-card" style="margin-top:16px;padding:4px 24px">
       <div class="pill-row"><div class="photo"><span class="round"></span><span class="count">1</span></div>
-        <div><p style="font-size:21px;font-weight:800">Small round</p><p class="lv-body" style="font-size:16px">White · for BP</p></div></div>
+        <div><p style="font-size:22px;font-weight:800">Small round</p><p class="lv-body" style="font-size:18px">White · for BP</p></div></div>
       <div class="pill-row"><div class="photo"><span class="oblong half"></span><span class="count">½</span></div>
-        <div><p style="font-size:21px;font-weight:800">Half a long one</p><p class="lv-body" style="font-size:16px">Break on the line · for sugar</p></div></div>
+        <div><p style="font-size:22px;font-weight:800">Half a long one</p><p class="lv-body" style="font-size:18px">Break on the line · for sugar</p></div></div>
       <div class="pill-row"><div class="photo"><span class="caps"></span><span class="count">1</span></div>
-        <div><p style="font-size:21px;font-weight:800">Pink capsule</p><p class="lv-body" style="font-size:16px">Vitamin</p></div></div>
+        <div><p style="font-size:22px;font-weight:800">Pink capsule</p><p class="lv-body" style="font-size:18px">Vitamin</p></div></div>
     </div>
-    <p class="note" style="margin:10px 4px 0;font-size:13px;color:#4B505A">Photos taken by Priya of the actual tablets.</p>
+    <p class="note" style="margin:8px 4px 0;font-size:15px;color:#4B505A">Priya took these photos of the real tablets.</p>
   </main>
-  <div class="bottom" id="actions" style="padding:12px 20px 24px;display:flex;flex-direction:column;gap:12px">
+  <div class="bottom" id="actions" style="padding:16px var(--pad) 24px;display:flex;flex-direction:column;gap:16px">
     <div><div class="swipe" id="swipe" data-label="I took all 3" data-done="All 3 taken"></div><p class="swipe-hint" aria-live="polite" style="margin-top:4px;min-height:0"></p></div>
     <button type="button" class="lv-btn-secondary" onclick="late()">
       <svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Eating late · 30 min</button>

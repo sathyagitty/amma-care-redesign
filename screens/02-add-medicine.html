@@ -4,16 +4,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Doto:wght@700;800;900&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="../styles.css"/>
 <style>
-  .slot{border-radius:18px;padding:12px 14px;text-align:left;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:8px;align-items:end;background:#fff;color:var(--ink);box-shadow:var(--shadow);border:1.5px solid transparent;transition:all .15s ease}
+  .slot{border-radius:18px;padding:16px 16px;text-align:left;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:8px;align-items:end;background:#fff;color:var(--ink);box-shadow:var(--shadow);border:1.5px solid transparent;transition:all .15s ease}
   .slot.on{background:var(--ink);color:#fff;box-shadow:none}
-  .slot .meal-a{font-size:11px;opacity:.68}
-  .slot .meal-b{font-size:13px;font-weight:700;margin-top:2px}
+  .slot .meal-a{font-size:12px;opacity:.68}
+  .slot .meal-b{font-size:14px;font-weight:700;margin-top:4px}
   .slot .meal-t{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
-  .wave{display:flex;align-items:center;gap:2.5px;margin-top:7px;height:18px}
+  .wave{display:flex;align-items:center;gap:4px;margin-top:8px;height:18px}
   .wave span{width:3px;border-radius:2px;background:rgba(154,66,4,.3);transition:background .15s}
   .wave span.lit{background:#B5520C}
-  .amma-preview{margin-top:10px;border-radius:20px;background:#FFE2C2;border:2px solid #141518;padding:12px 14px;display:none}
-  .amma-preview.show{display:flex;align-items:center;gap:12px}
+  .amma-preview{margin-top:8px;border-radius:20px;background:#FFE2C2;border:2px solid #141518;padding:16px 16px;display:none}
+  .amma-preview.show{display:flex;align-items:center;gap:16px}
 </style>
 </head>
 <body class="screen">
@@ -27,51 +27,51 @@
     </div>
     <div class="steps" aria-label="Progress: step 2 of 3"><i class="on"></i><i class="on"></i><i></i></div>
 
-    <div class="title" style="font-size:25px">Schedule &amp; voice</div>
+    <div class="title" style="font-size:28px">Schedule &amp; voice</div>
     <div class="sm muted" style="margin-top:4px">Set meal times and record a calm reminder for Amma</div>
 
-    <div class="card hstack" style="gap:14px;margin-top:14px;padding:14px">
-      <div class="strip" style="width:64px;height:64px;gap:5px;padding:11px"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="card hstack" style="gap:16px;margin-top:16px;padding:16px">
+      <div class="strip" style="width:64px;height:64px;gap:4px;padding:16px"><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div style="flex:1">
         <div class="lg b">Amlodipine 5 mg</div>
-        <div class="xs muted" style="margin-top:3px;line-height:1.4">1 white round tablet · Amma sees the pill photo, not medical jargon.</div>
+        <div class="xs muted" style="margin-top:4px;line-height:1.4">1 white round tablet. Amma sees this photo, not the medicine name.</div>
       </div>
-      <button class="icon-btn" onclick="showToast('Camera ready to rescan strip')" style="width:36px;height:36px;box-shadow:none;background:var(--fill)" aria-label="Rescan medicine strip"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+      <button class="icon-btn" onclick="showToast('Camera ready to rescan strip')" style="width:36px;height:40px;box-shadow:none;background:var(--fill)" aria-label="Rescan medicine strip"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
     </div>
 
-    <div class="eyebrow">When, by meal <span class="faint" id="doseLabel">1× daily</span></div>
+    <div class="eyebrow">When, by meal <span class="faint" id="doseLabel">Once a day</span></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="slotGrid"></div>
 
     <div class="eyebrow">
-      <span>Your voice, not an alarm</span>
-      <button class="chip outline" style="font-size:11px;min-height:24px" onclick="togglePreview()">Preview Amma's card</button>
+      <span>Voice reminder</span>
+      <button class="chip outline" style="font-size:12px;min-height:24px" onclick="togglePreview()">Preview Amma's card</button>
     </div>
-    <div class="sunset" style="border-radius:24px;padding:14px;display:flex;align-items:center;gap:12px;background:var(--sunset-soft)">
-      <button class="icon-btn dark" id="playBtn" onclick="playVoice()" style="width:44px;height:44px" aria-label="Play voice reminder">
+    <div class="sunset" style="border-radius:24px;padding:16px;display:flex;align-items:center;gap:16px;background:var(--sunset-soft)">
+      <button class="icon-btn dark" id="playBtn" onclick="playVoice()" style="width:44px;height:48px" aria-label="Play voice reminder">
         <svg viewBox="0 0 24 24" style="fill:#fff;stroke:none;width:16px;height:16px"><path d="M8 5v14l11-7z"/></svg>
       </button>
       <div style="flex:1;min-width:0">
         <div class="sm b" id="voiceText">“Amma, BP tablet time, after lunch”</div>
         <div class="wave" id="waveBars"></div>
       </div>
-      <button class="chip warn" style="border:0;min-height:36px;padding:0 14px;font-size:13px" onclick="showToast('Hold to re-record voice note')">Redo</button>
+      <button class="chip warn" style="border:0;min-height:40px;padding:0 16px;font-size:14px" onclick="showToast('Hold to re-record voice note')">Redo</button>
     </div>
 
     <div class="amma-preview" id="ammaPreview">
       <div class="lv-pill-tray" style="width:50px;height:50px;border-radius:14px"><div class="lv-pill-shape" style="width:28px;height:28px"></div></div>
       <div style="flex:1">
-        <div class="xs bb" style="color:#141518">WHAT AMMA SEES (LOW VISION)</div>
-        <div class="md bb" id="previewText" style="margin-top:2px">After lunch · 1 white pill</div>
+        <div class="xs bb" style="color:#141518">What Amma sees</div>
+        <div class="md bb" id="previewText" style="margin-top:4px">After lunch · 1 white pill</div>
       </div>
     </div>
 
     <div class="eyebrow">Refill tracking</div>
-    <div class="card between" style="padding:14px 14px 14px 16px">
-      <div><div class="md b">Tablets at home</div><div class="xs muted" id="stockSub" style="margin-top:2px">Lasts ~30 days · alert at 5 left</div></div>
-      <div class="hstack" style="gap:0;background:var(--fill);border-radius:999px;padding:3px">
-        <button class="icon-btn" onclick="changeStock(-5)" aria-label="Decrease stock" style="width:36px;height:36px;box-shadow:none"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <div class="card between" style="padding:16px 16px 16px 16px">
+      <div><div class="md b">Tablets at home</div><div class="xs muted" id="stockSub" style="margin-top:4px">Lasts about 30 days · alert at 5 left</div></div>
+      <div class="hstack" style="gap:0;background:var(--fill);border-radius:999px;padding:4px">
+        <button class="icon-btn" onclick="changeStock(-5)" aria-label="Decrease stock" style="width:36px;height:40px;box-shadow:none"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
         <span class="md bb tnum" id="stockVal" style="width:36px;text-align:center">30</span>
-        <button class="icon-btn" onclick="changeStock(5)" aria-label="Increase stock" style="width:36px;height:36px;box-shadow:none"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="icon-btn" onclick="changeStock(5)" aria-label="Increase stock" style="width:36px;height:40px;box-shadow:none"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
     </div>
   </div>
@@ -94,7 +94,7 @@
     ).join('');
     const active=meals.filter(m=>m.on);
     const count=Math.max(active.length,1);
-    document.getElementById('doseLabel').textContent=active.length===0?'Pick at least 1':`${active.length}× daily`;
+    document.getElementById('doseLabel').textContent=active.length===0?'Choose at least one':(['','Once a day','Twice a day','3 times a day','4 times a day'][active.length]);
     const names=active.map(m=>`${m.a.toLowerCase()} ${m.b}`).join(' & ')||'after lunch';
     document.getElementById('voiceText').textContent=`“Amma, BP tablet time, ${names}”`;
     document.getElementById('previewText').textContent=`${active[0]?active[0].a+' '+active[0].b:'After lunch'} · 1 white pill`;
@@ -110,7 +110,7 @@
     renderMeals();
   }
   const heights=[4,8,12,6,14,10,16,8,5,12,9,14,6,10,4,8,12,6,9,5];
-  document.getElementById('waveBars').innerHTML=heights.map((h,i)=>`<span class="${i<8?'lit':''}" style="height:${h}px"></span>`).join('')+'<span class="xs muted" style="margin-left:6px;background:none;width:auto;height:auto">0:03</span>';
+  document.getElementById('waveBars').innerHTML=heights.map((h,i)=>`<span class="${i<8?'lit':''}" style="height:${h}px"></span>`).join('')+'<span class="xs muted" style="margin-left:8px;background:none;width:auto;height:auto">0:03</span>';
   function playVoice(){
     const text=document.getElementById('voiceText').textContent.replace(/[“”]/g,'');
     if('speechSynthesis' in window){

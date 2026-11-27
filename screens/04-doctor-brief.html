@@ -10,21 +10,21 @@
   <div class="scroll">
     <div class="navbar">
       <a href="03-reports.html" class="icon-btn" aria-label="Back to reports"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
-      <div class="t"></div>
-      <span class="chip neutral" style="height:30px">Clinic mode</span>
+      <div class="t">Doctor brief</div>
+      <div style="width:40px"></div>
     </div>
 
-    <div class="title" style="font-size:27px">Kamala S.</div>
-    <div class="sm muted" style="margin-top:2px">64 · Female · Type 2 diabetes, hypertension</div>
+    <div class="title" style="font-size:28px">Kamala S.</div>
+    <div class="sm muted" style="margin-top:4px">64 · Female · Type 2 diabetes · High blood pressure</div>
 
-    <div class="hstack" style="margin-top:12px;gap:8px;flex-wrap:wrap">
-      <span class="chip bad" style="min-height:32px;font-size:13px">⚠ Allergy: Sulfa drugs</span>
-      <span class="chip outline" style="min-height:32px;font-size:12px">Next: Dr. Meera Rao · Thu 10:30</span>
+    <div class="hstack" style="margin-top:16px;gap:8px;flex-wrap:wrap">
+      <span class="chip bad" style="min-height:32px;font-size:14px">⚠ Allergy: Sulfa drugs</span>
+      <span class="chip outline" style="min-height:32px;font-size:12px">Next visit: Dr. Meera Rao · Thu 10:30 AM</span>
     </div>
 
     <!-- adherence -->
-    <div class="vital" style="border-radius:24px;padding:14px 18px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#F8F0DA 0%,#D9E8C2 55%,#9CC283 100%)">
-      <div><div class="sm bb" style="color:var(--vital-ink)">Doses taken on time</div><div class="xs" style="color:var(--vital-ink)">Last 30 days · verified by Amma</div></div>
+    <div class="vital" style="border-radius:24px;padding:16px 16px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#F8F0DA 0%,#D9E8C2 55%,#9CC283 100%)">
+      <div><div class="sm bb" style="color:var(--vital-ink)">Doses taken on time</div><div class="xs" style="color:var(--vital-ink)">Last 30 days</div></div>
       <div class="dotnum tnum" style="font-size:42px;color:var(--vital-ink)">92%</div>
     </div>
 
@@ -34,14 +34,14 @@
     <div class="eyebrow">Last 3 tests <span class="faint">Aug · Sep · Nov</span></div>
     <div class="list" id="testList"></div>
 
-    <div class="card" style="margin-top:12px;background:var(--warn-soft);border:1px solid rgba(154,66,4,.2);padding:12px 14px">
+    <div class="card" style="margin-top:16px;background:var(--warn-soft);border:1px solid rgba(154,66,4,.2);padding:16px 16px">
       <div class="xs bb" style="color:var(--warn-ink)">ASK DR. RAO ON THURSDAY</div>
-      <div class="sm" style="margin-top:3px;color:#2A1607">LDL cholesterol rose from 116 to 128 mg/dL since September. Adjust diet or dose?</div>
+      <div class="sm" style="margin-top:4px;color:#2A1607">LDL cholesterol rose from 116 to 128 mg/dL since September. Adjust diet or dose?</div>
     </div>
   </div>
-  <div class="bottom hstack" style="gap:10px">
+  <div class="bottom hstack" style="gap:8px">
     <button class="btn light" onclick="showToast('Prepared 1-page Clinic Brief PDF')">Share PDF</button>
-    <button class="btn dark" onclick="showToast('Sent to Dr. Rao via WhatsApp')">Send to clinic</button>
+    <button class="btn dark" onclick="showToast('Sent to Dr. Rao via WhatsApp')">Send to Dr. Rao</button>
   </div>
   <div class="toast" id="toast"><span id="toastMsg"></span></div>
 </div>
@@ -52,7 +52,7 @@
     ['Vitamin D3','After breakfast']
   ];
   document.getElementById('medList').innerHTML=meds.map(([a,b])=>
-    `<div class="item" style="padding:10px 0"><span class="sm b" style="flex:1">${a}</span><span class="xs muted">${b}</span></div>`
+    `<div class="item" style="padding:8px 0"><span class="sm b" style="flex:1">${a}</span><span class="xs muted">${b}</span></div>`
   ).join('');
 
   const tests=[
@@ -61,7 +61,7 @@
     ['LDL (mg/dL)','110','116','128','warn']
   ];
   document.getElementById('testList').innerHTML=tests.map(([a,x,y,z,k])=>
-    `<div class="item" style="padding:10px 0">
+    `<div class="item" style="padding:8px 0">
       <span class="sm b" style="flex:1">${a}</span>
       <span class="xs faint tnum" style="width:66px;text-align:right">${x} · ${y}</span>
       <span class="chip ${k} tnum" style="min-width:60px;justify-content:center">${z}</span>

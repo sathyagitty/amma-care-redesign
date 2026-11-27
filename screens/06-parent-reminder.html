@@ -10,18 +10,18 @@
 <div class="phone lv-phone" id="lvPhone" style="background:linear-gradient(180deg,#FFFAF4 0%,#FFEBD3 55%,#FFD9AE 100%)">
   <div class="status"><span>1:00</span><span class="icons"><i></i><i></i><i class="batt"></i></span></div>
 
-  <main class="scroll" style="padding:16px 20px 0;display:flex;flex-direction:column;align-items:center;text-align:center">
-    <p class="lv-label tnum" id="remTime" style="font-size:20px;color:#7A3A0A">1:00 PM</p>
-    <h1 class="lv-h1" id="remHeading" style="font-size:34px;margin-top:6px">Amma, it’s<br>medicine time</h1>
+  <main class="scroll" style="padding:16px var(--pad) 0;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <p class="lv-label tnum" id="remTime" style="font-size:18px;color:#7A3A0A">1:00 PM</p>
+    <h1 class="lv-h1" id="remHeading" style="font-size:32px;margin-top:8px">Amma, it’s<br>medicine time</h1>
 
     <!-- the strip, big -->
-    <div class="hero" style="margin-top:28px;position:relative;width:176px;height:176px;display:grid;place-items:center" aria-hidden="true">
+    <div class="hero" style="margin-top:32px;position:relative;width:176px;height:176px;display:grid;place-items:center" aria-hidden="true">
       <span style="position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.45)"></span>
       <span style="position:absolute;inset:16px;border-radius:50%;background:rgba(255,255,255,.7)"></span>
       <div class="lv-pill-tray" id="pillTray" style="width:112px;height:112px;border-radius:30px;position:relative"><div class="lv-pill-shape"></div></div>
     </div>
 
-    <h2 class="lv-title" id="pillLabel" style="margin-top:20px;font-size:28px">1 white tablet</h2>
+    <h2 class="lv-title" id="pillLabel" style="margin-top:24px;font-size:26px">1 white tablet</h2>
     <p class="lv-body" id="pillSub" style="margin-top:4px">BP tablet · after lunch</p>
 
     <button type="button" class="lv-btn-audio wide" id="hearBtn" style="margin-top:16px;background:rgba(255,255,255,.8);border-color:transparent"
@@ -30,7 +30,7 @@
     </button>
   </main>
 
-  <div class="bottom" id="remActions" style="padding:12px 20px 24px;display:flex;flex-direction:column;gap:12px">
+  <div class="bottom" id="remActions" style="padding:16px var(--pad) 24px;display:flex;flex-direction:column;gap:16px">
     <div><div class="swipe" id="swipe" data-label="I took it" data-done="Taken"></div><p class="swipe-hint" aria-live="polite"></p></div>
     <button type="button" class="lv-btn-secondary" onclick="snoozeMed()">Remind me in 10 min</button>
   </div>
